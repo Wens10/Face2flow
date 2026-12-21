@@ -10,6 +10,7 @@ import {
 import { SITE } from '@/content/donnees-site';
 import { texteBrut } from '@/lib/utils';
 import RenduArticle from '@/components/articles/RenduArticle';
+import ContenuRiche from '@/components/articles/ContenuRiche';
 import CarteArticle from '@/components/ui/CarteArticle';
 import { EmplacementAdSense } from '@/components/shell/AdSense';
 
@@ -111,7 +112,11 @@ export default async function PageArticle({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <RenduArticle article={article} talent={talent} />
+      <RenduArticle
+        article={article}
+        talent={talent}
+        corps={<ContenuRiche html={article.contenu} />}
+      />
 
       {/* Pub + retour + articles liés */}
       <section className="border-t border-f2f-yellow/15 bg-f2f-black py-16">

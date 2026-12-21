@@ -1,14 +1,20 @@
 import Image from 'next/image';
 import type { Article } from '@/lib/types';
 import { formaterDate, idYoutube, tempsDeLecture } from '@/lib/utils';
-import ContenuRiche from '../ContenuRiche';
 
 /**
  * Modèle « Reportage photo » : couverture plein écran, mise en page magazine
  * (grande colonne de texte décalée, filets jaunes), et galerie en pleine
  * largeur reprenant les images présentes dans le contenu.
  */
-export default function ModeleReportage({ article }: { article: Article }) {
+export default function ModeleReportage({
+  article,
+  corps,
+}: {
+  article: Article;
+  /** Corps de l'article déjà rendu (nettoyé côté serveur, ou aperçu admin). */
+  corps: React.ReactNode;
+}) {
   const youtube = idYoutube(article.video_url);
 
   return (
@@ -108,7 +114,7 @@ export default function ModeleReportage({ article }: { article: Article }) {
                 </div>
               )}
 
-              <ContenuRiche html={article.contenu} />
+              {corps}
             </div>
           </div>
         </div>

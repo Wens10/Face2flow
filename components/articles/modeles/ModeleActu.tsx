@@ -1,13 +1,19 @@
 import Image from 'next/image';
 import type { Article } from '@/lib/types';
 import { formaterDate, idYoutube, tempsDeLecture } from '@/lib/utils';
-import ContenuRiche from '../ContenuRiche';
 
 /**
  * Modèle « Actu / Brève » : format court, couverture au format carte puis le
  * texte, pensé pour une lecture rapide. C'est le modèle par défaut.
  */
-export default function ModeleActu({ article }: { article: Article }) {
+export default function ModeleActu({
+  article,
+  corps,
+}: {
+  article: Article;
+  /** Corps de l'article déjà rendu (nettoyé côté serveur, ou aperçu admin). */
+  corps: React.ReactNode;
+}) {
   const youtube = idYoutube(article.video_url);
 
   return (
@@ -77,7 +83,7 @@ export default function ModeleActu({ article }: { article: Article }) {
             </div>
           )}
 
-          <ContenuRiche html={article.contenu} />
+          {corps}
         </div>
       </div>
     </article>

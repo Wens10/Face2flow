@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import type { Article, Talent } from '@/lib/types';
 import { formaterDate, idYoutube, tempsDeLecture } from '@/lib/utils';
-import ContenuRiche from '../ContenuRiche';
 
 /**
  * Modèle « Portrait talent » : la fiche du talent (photo, rôle, réseaux) en
@@ -10,9 +9,12 @@ import ContenuRiche from '../ContenuRiche';
 export default function ModelePortrait({
   article,
   talent,
+  corps,
 }: {
   article: Article;
   talent: Talent | null;
+  /** Corps de l'article déjà rendu (nettoyé côté serveur, ou aperçu admin). */
+  corps: React.ReactNode;
 }) {
   const youtube = idYoutube(article.video_url);
   const photo = talent?.photo || article.couverture;
@@ -133,7 +135,7 @@ export default function ModelePortrait({
             </p>
           )}
 
-          <ContenuRiche html={article.contenu} />
+          {corps}
         </div>
       </div>
     </article>
