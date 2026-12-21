@@ -1,0 +1,13 @@
+# Ancien site : conservé dans le repo mais jamais déployé
+_ancien-site/
+
+# Photos sources (≈490 Mo) : seules les versions optimisées de public/images/
+# sont déployées. Inutile de les envoyer à Vercel à chaque build.
+photos/
+
+# Projet vidéo Remotion : package.json indépendant, hors build du site
+brand-video/
+
+# Brief local
+CLAUDE.md
+skills-motion-3d-wens.zip

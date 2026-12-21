@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================================== */
+/*  Tokens Face2Flow                                                          */
+/* ========================================================================== */
+
+:root {
+  --f2f-black: #000000;
+  --f2f-ink: #0a0a0a;
+  --f2f-coal: #111111;
+  --f2f-yellow: #ffc501;
+  --f2f-gold: #ffd700;
+  --f2f-amber: #ffc800;
+  --f2f-white: #ffffff;
+  --f2f-grey: #aaaaaa;
+  --f2f-mist: #cccccc;
+
+  /* Durée maximale des transitions de page (brief : 400–700 ms) */
+  --f2f-transition: 560ms;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    @apply bg-f2f-black text-f2f-mist;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Lenis pilote le scroll : on désactive le smooth natif pour éviter le conflit */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-f2f-black font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-f2f-yellow text-f2f-black;
+  }
+
+  /* Barre de défilement aux couleurs du média */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--f2f-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 197, 1, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 197, 1, 0.65);
+  }
+
+  /* Focus visible accessible, jamais supprimé */
+  :focus-visible {
+    outline: 2px solid var(--f2f-yellow);
+    outline-offset: 3px;
+  }
+}
+
+/* ========================================================================== */
+/*  Composants réutilisables                                                  */
+/* ========================================================================== */
+
+@layer components {
+  /* Titre massif condensé, typographie d'affiche */
+  .titre-massif {
+    @apply font-display uppercase leading-[0.86] tracking-tightest text-f2f-white;
+  }
+
+  /* Variante « contour » : le texte se remplit au survol / à l'apparition */
+  .titre-contour {
+    -webkit-text-stroke: 1.5px var(--f2f-yellow);
+    color: transparent;
+    transition: color 420ms ease, -webkit-text-stroke-color 420ms ease;
+  }
+
+  .titre-contour.est-rempli,
+  .groupe-carte:hover .titre-contour {
+    color: var(--f2f-yellow);
+  }
+
+  /* Sur-titre / label condensé */
+  .surtitre {
+    @apply font-condensed uppercase tracking-[0.35em] text-f2f-yellow;
+  }
+
+  /* Bouton principal jaune */
+  .btn-f2f {
+    @apply relative inline-flex items-center justify-center gap-2
+           bg-f2f-yellow px-7 py-3.5 font-condensed text-base uppercase
+           tracking-[0.18em] text-f2f-black transition-transform duration-300
+           hover:scale-[1.03] active:scale-[0.98];
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 96% 100%, 0 100%);
+  }
+
+  /* Bouton secondaire, contour jaune */
+  .btn-f2f-contour {
+    @apply relative inline-flex items-center justify-center gap-2
+           border border-f2f-yellow/60 bg-transparent px-7 py-3.5
+           font-condensed text-base uppercase tracking-[0.18em]
+           text-f2f-yellow transition-colors duration-300
+           hover:bg-f2f-yellow hover:text-f2f-black;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 96% 100%, 0 100%);
+  }
+
+  /* Encadré béton / affiche */
+  .surface-beton {
+    @apply relative bg-f2f-coal/70 bg-concrete backdrop-blur-sm;
+    border: 1px solid rgba(255, 197, 1, 0.14);
+  }
+
+  /* Reflet holographique qui balaie une carte */
+  .reflet-holo::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 bg-yellow-sweep opacity-0;
+    transform: translateX(-120%);
+    transition: opacity 200ms ease;
+    mix-blend-mode: overlay;
+  }
+
+  .groupe-carte:hover .reflet-holo::after {
+    opacity: 0.9;
+    animation: balayage-holo 1100ms ease-out;
+  }
+
+  /* Lignes de scan en surimpression */
+  .lignes-scan {
+    @apply pointer-events-none absolute inset-0 bg-scan-lines;
+    mix-blend-mode: overlay;
+  }
+
+  /* Conteneur de page */
+  .conteneur-f2f {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+
+  /* Badge tampon légèrement de travers (sticker CO-FONDATEUR) */
+  .tampon {
+    @apply inline-block border-2 border-f2f-yellow px-3 py-1
+           font-condensed text-[11px] uppercase tracking-[0.3em] text-f2f-yellow;
+    transform: rotate(-6deg);
+    box-shadow: 0 0 18px rgba(255, 197, 1, 0.22);
+  }
+}
+
+@keyframes balayage-holo {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ========================================================================== */
+/*  Grain animé en overlay                                                    */
+/* ========================================================================== */
+
+.grain-overlay {
+  position: fixed;
+  inset: -150%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  will-change: transform;
+}
+
+/* ========================================================================== */
+/*  Curseur personnalisé                                                      */
+/* ========================================================================== */
+
+/* Masqué sur tactile / petits écrans : on garde le curseur système */
+@media (hover: hover) and (pointer: fine) {
+  body.curseur-f2f,
+  body.curseur-f2f a,
+  body.curseur-f2f button {
+    cursor: none;
+  }
+}
+
+/* ========================================================================== */
+/*  Contenu riche des articles (sortie Tiptap)                                */
+/* ========================================================================== */
+
+.contenu-article h2 {
+  @apply mt-14 font-display text-3xl uppercase tracking-brutal text-f2f-white sm:text-4xl;
+}
+
+.contenu-article h3 {
+  @apply mt-10 font-condensed text-2xl uppercase tracking-wide text-f2f-yellow;
+}
+
+.contenu-article p {
+  @apply mt-5 text-lg leading-relaxed text-f2f-mist;
+}
+
+.contenu-article a {
+  @apply text-f2f-yellow underline underline-offset-4 hover:text-f2f-gold;
+}
+
+.contenu-article blockquote {
+  @apply my-10 border-l-4 border-f2f-yellow bg-f2f-coal/60 py-6 pl-7 pr-5
+         font-display text-2xl uppercase leading-tight tracking-brutal text-f2f-white sm:text-3xl;
+}
+
+.contenu-article ul {
+  @apply mt-5 list-disc space-y-2 pl-6 marker:text-f2f-yellow;
+}
+
+.contenu-article ol {
+  @apply mt-5 list-decimal space-y-2 pl-6 marker:text-f2f-yellow;
+}
+
+.contenu-article img {
+  @apply my-10 w-full;
+  border: 1px solid rgba(255, 197, 1, 0.18);
+}
+
+.contenu-article iframe {
+  @apply my-10 aspect-video w-full;
+  border: 1px solid rgba(255, 197, 1, 0.18);
+}
+
+/* Modèle « Interview » : questions en jaune, réponses en blanc */
+.modele-interview .contenu-article h3 {
+  @apply mt-12 font-condensed text-2xl uppercase text-f2f-yellow sm:text-3xl;
+}
+
+.modele-interview .contenu-article h3 + p {
+  @apply text-f2f-white;
+}
+
+/* ========================================================================== */
+/*  prefers-reduced-motion : on coupe tout mouvement non essentiel            */
+/* ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .grain-overlay {
+    display: none;
+  }
+
+  .lignes-scan {
+    display: none;
+  }
+}
