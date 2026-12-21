@@ -121,7 +121,7 @@ export default function CarrouselMoments2D({
         <button
           type="button"
           onClick={() => deplacer(-1)}
-          aria-label="Média précédent"
+          aria-label="Moment précédent"
           className="flex h-11 w-11 items-center justify-center border border-f2f-yellow/50 text-f2f-yellow"
         >
           ←
@@ -132,7 +132,7 @@ export default function CarrouselMoments2D({
         <button
           type="button"
           onClick={() => deplacer(1)}
-          aria-label="Média suivant"
+          aria-label="Moment suivant"
           className="flex h-11 w-11 items-center justify-center border border-f2f-yellow/50 text-f2f-yellow"
         >
           →

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
@@ -57,18 +57,46 @@ export default function FournisseurScroll({
       lenis.scrollTo(element as HTMLElement, { offset: -90 });
     };
 
+    // Arrivée directe sur une ancre (/#videos depuis une redirection 301,
+    // un lien partagé…) : Lenis part de 0, il faut l'y amener nous-mêmes.
+    // On attend que le loader ait rendu la main (il bloque le scroll du body).
+    let ancre = 0;
+    if (window.location.hash.length > 1) {
+      const id = window.location.hash;
+      let essais = 0;
+      ancre = window.setInterval(() => {
+        essais += 1;
+        if (document.body.style.overflow === 'hidden' && essais < 20) return;
+        window.clearInterval(ancre);
+        const element = document.querySelector(id);
+        if (element) {
+          lenis.scrollTo(element as HTMLElement, { offset: -90, immediate: true });
+        }
+      }, 120);
+    }
+
     document.addEventListener('click', surClicAncre);
 
     return () => {
+      window.clearInterval(ancre);
       document.removeEventListener('click', surClicAncre);
       gsap.ticker.remove(avancer);
       lenis.destroy();
     };
   }, [mouvementReduit]);
 
-  // Après chaque navigation : on remonte en haut et on recalcule les triggers
+  // Après chaque navigation : on remonte en haut et on recalcule les triggers.
+  // Surtout pas au premier montage : sinon un rechargement au milieu de la page
+  // (le navigateur restaure la position) ou une arrivée sur une ancre
+  // (/#videos, /#mission) sauterait brutalement en haut après l'hydratation.
+  const premierMontage = useRef(true);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (premierMontage.current) {
+      premierMontage.current = false;
+    } else {
+      window.scrollTo(0, 0);
+    }
     const minuteur = window.setTimeout(() => ScrollTrigger.refresh(), 220);
     return () => window.clearTimeout(minuteur);
   }, [chemin]);

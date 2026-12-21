@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import type { Moment } from '@/lib/types';
 import {
@@ -35,6 +36,10 @@ export default function LightboxMoments({
   const boite = useRef<HTMLDivElement>(null);
   const ouvert = index !== null;
   const moment = ouvert ? moments[index] : null;
+
+  // Le portail n'existe qu'une fois le composant monté côté navigateur.
+  const [monte, setMonte] = useState(false);
+  useEffect(() => setMonte(true), []);
 
   const precedent = useCallback(() => {
     if (index === null) return;
@@ -91,7 +96,11 @@ export default function LightboxMoments({
     .filter(Boolean)
     .join(' • ');
 
-  return (
+  // La section Moments est animée (transform), ce qui crée un contexte
+  // d'empilement : sans portail, la lightbox passerait sous l'en-tête fixe.
+  if (!monte) return null;
+
+  return createPortal(
     <AnimatePresence>
       {ouvert && moment && (
         <motion.div
@@ -104,7 +113,7 @@ export default function LightboxMoments({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[95] flex flex-col bg-black/96 outline-none backdrop-blur-sm"
+          className="fixed inset-0 z-[95] flex flex-col bg-black/95 outline-none backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) surFermer();
           }}
@@ -223,6 +232,7 @@ export default function LightboxMoments({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

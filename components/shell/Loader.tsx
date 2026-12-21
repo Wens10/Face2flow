@@ -107,7 +107,7 @@ export default function Loader() {
         </p>
 
         {/* Barre de progression */}
-        <div className="h-[2px] w-full overflow-hidden bg-f2f-white/12">
+        <div className="h-[2px] w-full overflow-hidden bg-f2f-white/10">
           <div
             className="h-full bg-f2f-yellow"
             style={{

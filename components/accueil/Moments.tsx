@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Moment } from '@/lib/types';
-import { useQualite3D, useVisibleUneFois } from '@/lib/hooks';
+import { useEstMobile, useQualite3D, useVisibleUneFois } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import TexteRevele from '@/components/ui/TexteRevele';
 import CarrouselMoments2D from './CarrouselMoments2D';
@@ -31,9 +31,11 @@ export default function Moments({ moments }: { moments: Moment[] }) {
   const [mode, setMode] = useState<Mode>('carrousel');
   const [ouvert, setOuvert] = useState<number | null>(null);
   const qualite = useQualite3D();
+  const estMobile = useEstMobile(1024);
   const [refSection, visible] = useVisibleUneFois<HTMLElement>('320px');
 
-  const webgl = qualite === 'elevee' || qualite === 'reduite';
+  // Sur mobile et sur petit GPU : carrousel 2D en perspective, sans WebGL.
+  const webgl = (qualite === 'elevee' || qualite === 'reduite') && !estMobile;
 
   if (moments.length === 0) return null;
 
@@ -141,11 +143,11 @@ export default function Moments({ moments }: { moments: Moment[] }) {
             )}
           </div>
 
-          {webgl && (
-            <p className="conteneur-f2f mt-6 text-center font-condensed text-[10px] uppercase tracking-[0.3em] text-f2f-grey/70">
-              Glisse, scrolle ou utilise la molette pour faire tourner
-            </p>
-          )}
+          <p className="conteneur-f2f mt-6 text-center font-condensed text-[10px] uppercase tracking-[0.3em] text-f2f-grey/70">
+            {webgl
+              ? 'Glisse, scrolle ou utilise la molette pour faire tourner'
+              : 'Glisse pour faire défiler • touche un média pour l’agrandir'}
+          </p>
         </div>
       )}
 
