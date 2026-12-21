@@ -23,24 +23,27 @@ const supabaseHost = (() => {
  * Les variantes encodées (`l%C3%A9gales`, `nos_vid%C3%A9o`) sont également
  * listées car Next compare le chemin décodé ET le chemin brut selon les cas.
  */
+/**
+ * Attention : Next compile les `source` des redirections sans tenir compte de
+ * la casse. Une règle `/Talents → /talents` boucle donc à l'infini
+ * (ERR_TOO_MANY_REDIRECTS), puisque `/talents` correspond aussi à la source.
+ * Les anciennes URLs qui ne diffèrent de la nouvelle que par la casse sont
+ * pour cette raison traitées dans middleware.ts, où la comparaison est exacte.
+ * Ne pas réintroduire ici `/Talents` ni `/Articles`.
+ */
 const anciennesUrls: Array<[string, string]> = [
   // Accueil
   ['/index', '/'],
   // À propos → section Mission de la page d'accueil
   ['/a_propos', '/#mission'],
-  ['/A_propos', '/#mission'],
   // Nos vidéos → section Vidéos de la page d'accueil
   ['/nos_vidéo', '/#videos'],
   ['/nos_vid%C3%A9o', '/#videos'],
   ['/nos_video', '/#videos'],
   ['/nos_vidéos', '/#videos'],
-  // Talents
-  ['/Talents', '/talents'],
   // Collaborer + Contact → page Collaborer fusionnée
   ['/collabs', '/collaborer'],
-  ['/Collabs', '/collaborer'],
   ['/Contact', '/collaborer'],
-  ['/contact', '/collaborer'],
   // Pages légales
   ['/légales', '/mentions-legales'],
   ['/l%C3%A9gales', '/mentions-legales'],
@@ -81,17 +84,18 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    // statusCode 301 plutôt que `permanent: true` (qui émet un 308) : le brief
+    // demande des 301, et les vieux robots les comprennent tous.
     const redirects = anciennesUrls.flatMap(([source, destination]) => [
-      { source, destination, permanent: true },
-      { source: `${source}.html`, destination, permanent: true },
+      { source, destination, statusCode: 301 },
+      { source: `${source}.html`, destination, statusCode: 301 },
     ]);
 
-    // `/articles.html` → `/articles` (la page existe toujours au même endroit)
+    // `/articles.html` et `/talents.html` → la page existe toujours au même
+    // endroit. Le suffixe `.html` évite toute collision avec la destination.
     redirects.push(
-      { source: '/articles.html', destination: '/articles', permanent: true },
-      { source: '/Articles.html', destination: '/articles', permanent: true },
-      { source: '/Articles', destination: '/articles', permanent: true },
-      { source: '/talents.html', destination: '/talents', permanent: true },
+      { source: '/articles.html', destination: '/articles', statusCode: 301 },
+      { source: '/talents.html', destination: '/talents', statusCode: 301 },
     );
 
     return redirects;

@@ -200,6 +200,27 @@
 }
 
 /* ========================================================================== */
+/*  Emplacements publicitaires AdSense                                        */
+/* ========================================================================== */
+
+/* Fond transparent : sans cela, un bloc non rempli apparaît en blanc
+   sur le fond noir du site. */
+.emplacement-pub ins.adsbygoogle {
+  background: transparent !important;
+}
+
+/* AdSense marque les emplacements qu'il n'a pas pu remplir. On masque alors
+   tout le bloc, libellé « Annonce » compris, plutôt que de laisser un vide. */
+.emplacement-pub:has(ins[data-ad-status='unfilled']) {
+  display: none;
+}
+
+/* Repli pour les navigateurs sans :has() */
+.emplacement-pub ins[data-ad-status='unfilled'] {
+  display: none !important;
+}
+
+/* ========================================================================== */
 /*  Contenu riche des articles (sortie Tiptap)                                */
 /* ========================================================================== */
 

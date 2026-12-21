@@ -56,13 +56,16 @@ export function EmplacementAdSense({
   if (!SITE.adsenseClient) return null;
 
   return (
-    <div className={className}>
+    // `emplacement-pub` : tant que l'annonce n'est pas remplie (ou qu'un
+    // bloqueur l'empêche), le bloc reste invisible — un rectangle blanc sur
+    // fond noir serait pire que pas d'annonce du tout. Voir globals.css.
+    <div className={`emplacement-pub ${className ?? ''}`}>
       <p className="mb-2 text-center font-condensed text-[10px] uppercase tracking-[0.4em] text-f2f-grey/60">
         Annonce
       </p>
       <ins
         className="adsbygoogle block"
-        style={{ display: 'block' }}
+        style={{ display: 'block', background: 'transparent' }}
         data-ad-client={SITE.adsenseClient}
         data-ad-slot={slot}
         data-ad-format={format}
