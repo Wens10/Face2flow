@@ -105,7 +105,7 @@ export default function CarteTalent({
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [.groupe-carte:hover_&]:opacity-100"
           style={{
             background:
-              'radial-gradient(360px circle at var(--holo-x, 50%) var(--holo-y, 50%), rgba(255,197,1,0.3), transparent 60%)',
+              'radial-gradient(360px circle at var(--holo-x, 50%) var(--holo-y, 50%), rgba(228,181,49,0.3), transparent 60%)',
             mixBlendMode: 'overlay',
           }}
         />
@@ -139,7 +139,7 @@ export default function CarteTalent({
               href={lien}
               target="_blank"
               rel="noopener noreferrer"
-              data-magnetique
+             
               className="mt-4 inline-flex items-center gap-2 border border-f2f-yellow/60 px-4 py-2 font-condensed text-xs uppercase tracking-[0.22em] text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black"
             >
               Voir le profil

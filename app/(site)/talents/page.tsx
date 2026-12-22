@@ -30,23 +30,23 @@ export default async function PageTalents() {
         accroche="Rencontrez les créateurs qui façonnent la culture urbaine de demain. Face2Flow met en lumière les artistes, musiciens, designers et innovateurs qui redéfinissent les codes de la création urbaine."
       />
 
-      <section className="border-t border-f2f-yellow/15 bg-f2f-ink py-14 sm:py-16">
+      <section className="bg-f2f-black py-14 sm:py-16">
         <GrilleTalents talents={talents} />
       </section>
 
       {/* Appel à candidature */}
-      <section className="relative overflow-hidden border-t border-f2f-yellow/15 bg-f2f-black py-20 sm:py-24">
+      <section className="relative overflow-hidden bg-f2f-black py-20 sm:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(50% 60% at 50% 50%, rgba(255,197,1,0.14), transparent 70%)',
+              'radial-gradient(50% 60% at 50% 50%, rgba(228,181,49,0.14), transparent 70%)',
           }}
         />
 
         <div className="conteneur-f2f relative text-center">
-          <h2 className="titre-massif mx-auto max-w-3xl text-[10vw] leading-[0.88] sm:text-5xl lg:text-6xl">
+          <h2 className="titre-massif mx-auto max-w-3xl text-[8.5vw] leading-[0.88] sm:text-[2.25rem] lg:text-[3rem]">
             Vous souhaitez rejoindre notre communauté ?
           </h2>
 
@@ -58,7 +58,7 @@ export default async function PageTalents() {
           <Link
             href="/collaborer"
             className="btn-f2f mt-9 inline-flex"
-            data-magnetique
+           
           >
             Proposer votre profil
           </Link>

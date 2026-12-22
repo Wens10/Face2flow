@@ -77,7 +77,7 @@ export default function EnTete() {
             href="/"
             aria-label="Face2Flow — accueil"
             className="relative shrink-0"
-            data-magnetique
+           
           >
             <Image
               src="/images/logo-f2f-removebg-preview.webp"
@@ -96,7 +96,7 @@ export default function EnTete() {
               <Link
                 key={lien.href}
                 href={lien.href}
-                data-magnetique
+               
                 className={cn(
                   'group relative px-4 py-2 font-condensed text-base uppercase tracking-[0.22em] transition-colors',
                   estActif(lien.href)
@@ -118,7 +118,7 @@ export default function EnTete() {
 
             <Link
               href="/collaborer"
-              data-magnetique
+             
               className="btn-f2f ml-4 !px-5 !py-2.5 !text-sm"
             >
               Nous écrire
@@ -132,7 +132,7 @@ export default function EnTete() {
             aria-expanded={ouvert}
             aria-controls="menu-principal"
             aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
-            data-magnetique
+           
             className="relative z-[86] flex h-11 w-11 flex-col items-center justify-center gap-[6px] border border-f2f-yellow/40 lg:hidden"
           >
             <span
@@ -181,7 +181,7 @@ export default function EnTete() {
                   <Link
                     href={lien.href}
                     className={cn(
-                      'titre-massif block py-1 text-[13vw] leading-none transition-colors sm:text-6xl',
+                      'titre-massif block py-1 text-[8.5vw] leading-none transition-colors sm:text-[3rem]',
                       estActif(lien.href)
                         ? 'text-f2f-yellow'
                         : 'text-f2f-white hover:text-f2f-yellow',

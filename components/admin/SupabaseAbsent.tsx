@@ -37,7 +37,7 @@ export default function SupabaseAbsent() {
     <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8">
       <p className="surtitre text-xs">Espace administrateur</p>
 
-      <h1 className="titre-massif mt-4 text-5xl sm:text-6xl">
+      <h1 className="titre-massif mt-4 text-[2.25rem] sm:text-[3rem]">
         Supabase n&apos;est pas encore branché
       </h1>
 

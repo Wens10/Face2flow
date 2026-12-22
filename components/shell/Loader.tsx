@@ -91,7 +91,7 @@ export default function Loader() {
             height={88}
             priority
             unoptimized
-            className="w-[180px] drop-shadow-[0_0_28px_rgba(255,197,1,0.45)] sm:w-[220px]"
+            className="w-[180px] drop-shadow-[0_0_28px_rgba(228,181,49,0.45)] sm:w-[220px]"
           />
           {/* Balayage jaune qui révèle le logo */}
           <div
@@ -112,7 +112,7 @@ export default function Loader() {
             className="h-full bg-f2f-yellow"
             style={{
               width: `${Math.round(progression * 100)}%`,
-              boxShadow: '0 0 14px rgba(255,197,1,0.8)',
+              boxShadow: '0 0 14px rgba(228,181,49,0.8)',
             }}
           />
         </div>

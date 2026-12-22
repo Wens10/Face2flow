@@ -64,7 +64,7 @@ export default function Fondateurs({
           anticipatePin: 1,
           onUpdate: (self) => {
             // Les cartes sont considérées formées aux trois quarts de la scène
-            const formees = self.progress > 0.68;
+            const formees = self.progress > 0.8;
             setCartesFormees((actuel) =>
               actuel === formees ? actuel : formees,
             );
@@ -97,7 +97,7 @@ export default function Fondateurs({
       frise.to(
         '[data-f="glitch"]',
         {
-          opacity: 0.9,
+          autoAlpha: 0.9,
           duration: 0.18,
           repeat: 5,
           yoyo: true,
@@ -129,7 +129,7 @@ export default function Fondateurs({
       frise.to(
         '[data-f="colonne"]',
         {
-          height: '74%',
+          height: '68%',
           ease: 'power3.inOut',
           duration: 1.2,
           stagger: 0.08,
@@ -137,16 +137,18 @@ export default function Fondateurs({
         2.6,
       );
 
-      // Crossfade photo de groupe → portraits individuels
+      // Bascule photo de groupe → portraits individuels.
+      // Les deux ne se chevauchent pas : en fondu croisé, les noms et les
+      // rôles se lisaient par transparence par-dessus la photo de groupe.
       frise.to(
         '[data-f="groupe"]',
-        { opacity: 0, ease: 'power2.inOut', duration: 1 },
+        { autoAlpha: 0, ease: 'power2.in', duration: 0.5 },
         2.8,
       );
       frise.to(
         '[data-f="carte"]',
-        { opacity: 1, ease: 'power2.out', duration: 0.9, stagger: 0.1 },
-        2.9,
+        { autoAlpha: 1, ease: 'power2.out', duration: 0.45, stagger: 0.07 },
+        3.32,
       );
 
       // Petit rebond d'arrivée
@@ -186,14 +188,14 @@ export default function Fondateurs({
     return (
       <section
         id="fondateurs"
-        className="relative scroll-mt-24 overflow-hidden border-t border-f2f-yellow/15 bg-f2f-black py-20"
+        className="relative scroll-mt-24 overflow-hidden bg-f2f-black py-20"
       >
         <div className="conteneur-f2f relative">
-          <p className="surtitre mb-4 text-[10px]">Les fondateurs</p>
-          <h2 className="titre-massif text-[14vw] leading-[0.84]">
+          <p className="surtitre mb-4 text-[10px]">Trois co-fondateurs</p>
+          <h2 className="titre-massif text-[10.5vw] leading-[0.84]">
             <TexteRevele texte="Les fondateurs" decalage={22} />
           </h2>
-          <p className="mt-5 max-w-sm font-condensed text-lg uppercase leading-snug tracking-wide text-f2f-yellow">
+          <p className="mt-5 max-w-sm font-condensed text-base uppercase leading-snug tracking-wide text-f2f-yellow">
             {INTRO_FONDATEURS}
           </p>
 
@@ -204,7 +206,7 @@ export default function Fondateurs({
               alt="Les trois co-fondateurs de Face2Flow"
               fill
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-[center_18%]"
             />
             <div className="lignes-scan opacity-40" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -223,12 +225,12 @@ export default function Fondateurs({
     return (
       <section
         id="fondateurs"
-        className="relative scroll-mt-24 border-t border-f2f-yellow/15 bg-f2f-black py-24"
+        className="relative scroll-mt-24 bg-f2f-black py-24"
       >
         <div className="conteneur-f2f">
-          <p className="surtitre mb-4 text-xs">Les fondateurs</p>
-          <h2 className="titre-massif text-6xl lg:text-7xl">Les fondateurs</h2>
-          <p className="mt-5 max-w-lg font-condensed text-xl uppercase tracking-wide text-f2f-yellow">
+          <p className="surtitre mb-4 text-xs">Trois co-fondateurs</p>
+          <h2 className="titre-massif text-[3rem] lg:text-[3.75rem]">Les fondateurs</h2>
+          <p className="mt-5 max-w-lg font-condensed text-base uppercase tracking-wide text-f2f-yellow">
             {INTRO_FONDATEURS}
           </p>
 
@@ -238,7 +240,7 @@ export default function Fondateurs({
               alt="Les trois co-fondateurs de Face2Flow"
               fill
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-[center_18%]"
             />
           </div>
 
@@ -263,7 +265,7 @@ export default function Fondateurs({
     <section
       ref={section}
       id="fondateurs"
-      className="relative scroll-mt-24 border-t border-f2f-yellow/15 bg-f2f-black"
+      className="relative scroll-mt-24 bg-f2f-black"
     >
       <div ref={scene} className="relative h-[100svh] w-full overflow-hidden">
         {/* Les 3 bandes / cartes */}
@@ -278,7 +280,7 @@ export default function Fondateurs({
               key={fondateur.id}
               data-f="colonne"
               className="relative h-full flex-1 overflow-hidden"
-              style={{ willChange: 'transform, height' }}
+              style={{ willChange: 'transform, height', contain: 'paint' }}
             >
               {/* Tranche de la photo de groupe : les 3 bandes la reconstituent */}
               <div
@@ -305,7 +307,7 @@ export default function Fondateurs({
                     fill
                     sizes="100vw"
                     priority
-                    className="object-cover"
+                    className="object-cover object-[center_18%]"
                   />
                 </div>
 
@@ -313,7 +315,7 @@ export default function Fondateurs({
                 <div
                   data-f="glitch"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 mix-blend-screen"
+                  className="pointer-events-none invisible absolute inset-0 opacity-0"
                   style={{
                     background:
                       index === 0
@@ -330,7 +332,7 @@ export default function Fondateurs({
               {/* Carte portrait, révélée à la fin de la scène */}
               <div
                 data-f="carte"
-                className="absolute inset-0 opacity-0"
+                className="invisible absolute inset-0 opacity-0"
                 style={{ willChange: 'opacity' }}
               >
                 <CarteFondateur
@@ -350,11 +352,11 @@ export default function Fondateurs({
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/55" />
           <div className="conteneur-f2f relative pb-20">
-            <p className="surtitre mb-4 text-xs">Les fondateurs</p>
-            <h2 className="titre-massif text-[9vw] leading-[0.84] lg:text-[6.5rem]">
+            <p className="surtitre mb-4 text-xs">Trois co-fondateurs</p>
+            <h2 className="titre-massif text-[7.5vw] leading-[0.84] lg:text-[4.2rem]">
               Les fondateurs
             </h2>
-            <p className="mt-6 max-w-xl font-condensed text-2xl uppercase leading-snug tracking-wide text-f2f-yellow">
+            <p className="mt-6 max-w-xl font-condensed text-lg uppercase leading-snug tracking-wide text-f2f-yellow">
               {INTRO_FONDATEURS}
             </p>
           </div>
@@ -363,13 +365,13 @@ export default function Fondateurs({
         {/* Titre réaffiché une fois les cartes formées */}
         <div
           data-f="titre-final"
-          className="pointer-events-none absolute inset-x-0 top-24 z-20 opacity-0"
+          className="pointer-events-none absolute inset-x-0 top-[6.5rem] z-20 opacity-0"
         >
           <div className="conteneur-f2f flex items-baseline justify-between gap-6">
-            <h2 className="titre-massif text-4xl lg:text-5xl">
+            <h2 className="titre-massif text-[1.625rem] lg:text-[1.875rem]">
               Les fondateurs
             </h2>
-            <p className="hidden max-w-sm text-right font-condensed text-base uppercase tracking-[0.18em] text-f2f-yellow lg:block">
+            <p className="hidden max-w-sm text-right font-condensed text-sm uppercase tracking-[0.18em] text-f2f-yellow lg:block">
               {INTRO_FONDATEURS}
             </p>
           </div>

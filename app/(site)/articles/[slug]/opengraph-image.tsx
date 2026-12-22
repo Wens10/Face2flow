@@ -40,7 +40,7 @@ export default async function Image({
             height: 720,
             borderRadius: 9999,
             background:
-              'radial-gradient(circle, rgba(255,197,1,0.3) 0%, rgba(255,197,1,0) 68%)',
+              'radial-gradient(circle, rgba(228,181,49,0.3) 0%, rgba(228,181,49,0) 68%)',
             display: 'flex',
           }}
         />
@@ -51,7 +51,7 @@ export default async function Image({
             left: 0,
             right: 0,
             height: 8,
-            background: '#FFC501',
+            background: '#e4b531',
             display: 'flex',
           }}
         />
@@ -59,7 +59,7 @@ export default async function Image({
         <div style={{ display: 'flex' }}>
           <div
             style={{
-              background: '#FFC501',
+              background: '#e4b531',
               color: '#000000',
               padding: '10px 22px',
               fontSize: 24,
@@ -93,14 +93,14 @@ export default async function Image({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '2px solid rgba(255,197,1,0.4)',
+            borderTop: '2px solid rgba(228,181,49,0.4)',
             paddingTop: 24,
           }}
         >
           <div
             style={{
               fontSize: 46,
-              color: '#FFC501',
+              color: '#e4b531',
               fontWeight: 800,
               letterSpacing: -1,
               display: 'flex',

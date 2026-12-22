@@ -1,49 +1,31 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Moment } from '@/lib/types';
-import { useEstMobile, useQualite3D, useVisibleUneFois } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import TexteRevele from '@/components/ui/TexteRevele';
 import CarrouselMoments2D from './CarrouselMoments2D';
 import LightboxMoments from './LightboxMoments';
-
-/** Le carrousel WebGL n'est téléchargé que si l'appareil peut l'afficher. */
-const CarrouselMoments = dynamic(
-  () => import('@/components/trois-d/CarrouselMoments'),
-  { ssr: false, loading: () => null },
-);
-
-const TITRE_ANNEAU = 'MOMENTS F2F — BACKSTAGE — ';
 
 type Mode = 'carrousel' | 'grille';
 
 /**
  * Section « Moments F2F » : le backstage des tournages.
  *
- * Carrousel 3D (anneau de médias courbés qui tourne), mode grille secondaire,
- * et lightbox plein écran au clic. Sur mobile et petit GPU, un carrousel 2D
- * en perspective remplace la version WebGL.
+ * Un carrousel horizontal simple (défilement aligné sur les vignettes), un
+ * mode grille en second, et une lightbox plein écran au clic.
  */
 export default function Moments({ moments }: { moments: Moment[] }) {
   const [mode, setMode] = useState<Mode>('carrousel');
   const [ouvert, setOuvert] = useState<number | null>(null);
-  const qualite = useQualite3D();
-  const estMobile = useEstMobile(1024);
-  const [refSection, visible] = useVisibleUneFois<HTMLElement>('320px');
-
-  // Sur mobile et sur petit GPU : carrousel 2D en perspective, sans WebGL.
-  const webgl = (qualite === 'elevee' || qualite === 'reduite') && !estMobile;
 
   if (moments.length === 0) return null;
 
   return (
     <section
-      ref={refSection}
       id="moments"
-      className="relative scroll-mt-24 overflow-hidden border-t border-f2f-yellow/15 bg-f2f-black py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-f2f-black py-20 sm:py-28"
     >
       {/* Halo de fond */}
       <div
@@ -51,7 +33,7 @@ export default function Moments({ moments }: { moments: Moment[] }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(50% 50% at 50% 45%, rgba(255,197,1,0.12), transparent 72%)',
+            'radial-gradient(50% 50% at 50% 45%, rgba(228,181,49,0.12), transparent 72%)',
         }}
       />
 
@@ -59,7 +41,7 @@ export default function Moments({ moments }: { moments: Moment[] }) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="surtitre mb-4 text-[10px] sm:text-xs">Backstage</p>
-            <h2 className="titre-massif text-[12vw] leading-[0.84] sm:text-6xl lg:text-7xl">
+            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
               <TexteRevele texte="Moments F2F" decalage={24} />
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-f2f-mist">
@@ -85,7 +67,7 @@ export default function Moments({ moments }: { moments: Moment[] }) {
                 type="button"
                 onClick={() => setMode(valeur)}
                 aria-pressed={mode === valeur}
-                data-magnetique
+               
                 className={cn(
                   'px-5 py-2.5 font-condensed text-sm uppercase tracking-[0.2em] transition-colors',
                   mode === valeur
@@ -102,52 +84,8 @@ export default function Moments({ moments }: { moments: Moment[] }) {
 
       {/* ───────────────────────── Mode carrousel ───────────────────────── */}
       {mode === 'carrousel' && (
-        <div className="relative mt-12">
-          {/* Titre qui tourne au centre de l'anneau, derrière les médias */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
-          >
-            <div
-              className="relative h-[260px] w-[260px] animate-[spin_34s_linear_infinite] sm:h-[340px] sm:w-[340px]"
-              style={{ willChange: 'transform' }}
-            >
-              {[...TITRE_ANNEAU].map((lettre, index) => (
-                <span
-                  key={index}
-                  className="absolute left-1/2 top-1/2 font-condensed text-base uppercase tracking-[0.1em] text-f2f-yellow/25 sm:text-xl"
-                  style={{
-                    transform: `rotate(${
-                      (index * 360) / TITRE_ANNEAU.length
-                    }deg) translateY(-130px)`,
-                    transformOrigin: '0 0',
-                  }}
-                >
-                  {lettre}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative z-10 h-[clamp(340px,56vh,560px)] w-full">
-            {webgl && visible ? (
-              <CarrouselMoments
-                moments={moments}
-                qualite={qualite}
-                surClic={setOuvert}
-              />
-            ) : (
-              <div className="conteneur-f2f flex h-full items-center">
-                <CarrouselMoments2D moments={moments} surClic={setOuvert} />
-              </div>
-            )}
-          </div>
-
-          <p className="conteneur-f2f mt-6 text-center font-condensed text-[10px] uppercase tracking-[0.3em] text-f2f-grey/70">
-            {webgl
-              ? 'Glisse, scrolle ou utilise la molette pour faire tourner'
-              : 'Glisse pour faire défiler • touche un média pour l’agrandir'}
-          </p>
+        <div className="conteneur-f2f relative mt-12">
+          <CarrouselMoments2D moments={moments} surClic={setOuvert} />
         </div>
       )}
 
@@ -160,7 +98,7 @@ export default function Moments({ moments }: { moments: Moment[] }) {
                 <button
                   type="button"
                   onClick={() => setOuvert(index)}
-                  data-magnetique
+                 
                   aria-label={
                     moment.legende
                       ? `Agrandir : ${moment.legende}`

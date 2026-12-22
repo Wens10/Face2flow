@@ -131,7 +131,7 @@ export default function LightboxMoments({
               type="button"
               onClick={surFermer}
               aria-label="Fermer (Échap)"
-              data-magnetique
+             
               className="flex h-11 w-11 items-center justify-center border border-f2f-yellow/50 text-xl text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black"
             >
               ✕
@@ -201,7 +201,7 @@ export default function LightboxMoments({
               type="button"
               onClick={precedent}
               aria-label="Média précédent"
-              data-magnetique
+             
               className="absolute left-1 top-1/2 flex h-14 w-11 -translate-y-1/2 items-center justify-center border border-f2f-yellow/30 bg-black/50 text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black sm:left-3"
             >
               ←
@@ -210,7 +210,7 @@ export default function LightboxMoments({
               type="button"
               onClick={suivant}
               aria-label="Média suivant"
-              data-magnetique
+             
               className="absolute right-1 top-1/2 flex h-14 w-11 -translate-y-1/2 items-center justify-center border border-f2f-yellow/30 bg-black/50 text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black sm:right-3"
             >
               →

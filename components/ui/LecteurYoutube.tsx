@@ -36,7 +36,7 @@ export default function LecteurYoutube({
           <button
             type="button"
             onClick={() => setActif(true)}
-            data-magnetique
+           
             aria-label={`Lire la vidéo : ${titre}`}
             className="group absolute inset-0 h-full w-full"
           >
@@ -58,7 +58,7 @@ export default function LecteurYoutube({
             <span
               aria-hidden="true"
               className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-f2f-yellow text-2xl text-f2f-black transition-transform duration-300 group-hover:scale-110"
-              style={{ boxShadow: '0 0 34px rgba(255,197,1,0.5)' }}
+              style={{ boxShadow: '0 0 34px rgba(228,181,49,0.5)' }}
             >
               ▶
             </span>

@@ -33,7 +33,7 @@ export default async function PageArticles() {
         accroche="Découvrez nos reportages, interviews et analyses sur la culture urbaine contemporaine."
       />
 
-      <section className="border-t border-f2f-yellow/15 bg-f2f-ink pb-24 pt-12">
+      <section className="bg-f2f-black pb-24 pt-12">
         <ListeArticles articles={articles} categories={categories} />
 
         <div className="conteneur-f2f mt-16">

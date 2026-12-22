@@ -45,7 +45,7 @@ export default function ModeleReportage({
             Reportage — {article.categorie}
           </span>
 
-          <h1 className="titre-massif max-w-5xl text-[11vw] leading-[0.86] sm:text-6xl lg:text-8xl">
+          <h1 className="titre-massif max-w-5xl text-[7.5vw] leading-[0.86] sm:text-[3rem] lg:text-[4.5rem]">
             {article.titre}
           </h1>
 
@@ -69,7 +69,7 @@ export default function ModeleReportage({
       )}
 
       {/* Corps, en mise en page magazine */}
-      <div className="bg-f2f-ink py-16 sm:py-20">
+      <div className="bg-f2f-black py-16 sm:py-20">
         <div className="conteneur-f2f">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,160px)_minmax(0,1fr)] lg:gap-14">
             {/* Colonne de repères, façon magazine */}

@@ -29,7 +29,7 @@ export default function Faq({ questions }: { questions: QuestionFaq[] }) {
                   onClick={() => setOuverte(estOuverte ? null : index)}
                   aria-expanded={estOuverte}
                   aria-controls={`faq-reponse-${index}`}
-                  data-magnetique
+                 
                   className="flex w-full items-center justify-between gap-5 py-5 text-left transition-colors hover:text-f2f-yellow"
                 >
                   <span className="font-condensed text-lg uppercase tracking-[0.08em] text-f2f-white">

@@ -29,12 +29,14 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 55% at 72% 42%, rgba(255,197,1,0.17), transparent 70%), radial-gradient(40% 40% at 12% 80%, rgba(255,197,1,0.08), transparent 70%)',
+            'radial-gradient(55% 50% at 74% 44%, rgba(228,181,49,0.11), transparent 70%), radial-gradient(40% 40% at 12% 80%, rgba(228,181,49,0.05), transparent 70%)',
         }}
       />
 
-      {/* Scène 3D : micro + particules + bloom */}
-      <div className="pointer-events-none absolute inset-0 lg:left-[38%]">
+      {/* Scène 3D : micro + particules + bloom.
+          Sur mobile et tablette elle se replie en bas de l'écran, atténuée :
+          à pleine page elle passait derrière le titre et le rendait illisible. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[52%] opacity-40 md:top-[46%] md:opacity-50 lg:inset-0 lg:left-[44%] lg:opacity-100">
         {afficher3D ? (
           <SceneHero qualite={qualite} />
         ) : (
@@ -47,11 +49,17 @@ export default function Hero() {
               height={88}
               unoptimized
               aria-hidden="true"
-              className="w-[55vw] max-w-[380px] opacity-70 drop-shadow-[0_0_40px_rgba(255,197,1,0.4)]"
+              className="w-[42vw] max-w-[280px] opacity-60 drop-shadow-[0_0_30px_rgba(228,181,49,0.3)]"
             />
           </div>
         )}
       </div>
+
+      {/* Voile sous le texte, sur les écrans où la 3D passe derrière lui */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-f2f-black via-f2f-black/80 to-transparent lg:hidden"
+      />
 
       <div className="conteneur-f2f relative z-10 grid w-full items-center gap-10 pb-24 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         <div className="max-w-[46rem]">
@@ -59,7 +67,7 @@ export default function Hero() {
             Média culturel nouvelle génération
           </p>
 
-          <h1 className="titre-massif text-[13vw] leading-[0.84] sm:text-[8.5vw] lg:text-[5.6rem] xl:text-[6.6rem]">
+          <h1 className="titre-massif text-[8.5vw] leading-[0.88] sm:text-[6.8vw] lg:text-[4.2rem] xl:text-[4.9rem]">
             <TexteRevele
               texte={SITE.accrocheCourte}
               as="span"
@@ -80,10 +88,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/articles" className="btn-f2f" data-magnetique>
+            <Link href="/articles" className="btn-f2f">
               Découvrir nos articles
             </Link>
-            <Link href="/talents" className="btn-f2f-contour" data-magnetique>
+            <Link href="/talents" className="btn-f2f-contour">
               Voir les talents
             </Link>
           </div>
@@ -98,7 +106,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube Face2Flow"
-              data-magnetique
+             
               className="transition-transform duration-300 hover:scale-125"
             >
               <Image
@@ -114,7 +122,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Face2Flow"
-              data-magnetique
+             
               className="transition-transform duration-300 hover:scale-125"
             >
               <Image
@@ -130,7 +138,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok Face2Flow"
-              data-magnetique
+             
               className="transition-transform duration-300 hover:scale-125"
             >
               <Image
@@ -154,7 +162,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block"
-                data-magnetique
+               
               >
                 <div className="relative aspect-video overflow-hidden">
                   <Image

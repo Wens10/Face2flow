@@ -66,7 +66,7 @@ export default function Mission() {
     <section
       ref={section}
       id="mission"
-      className="relative scroll-mt-24 border-t border-f2f-yellow/15 bg-f2f-ink py-24 sm:py-32"
+      className="relative scroll-mt-24 bg-f2f-black py-24 sm:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-concrete" />
 
@@ -78,14 +78,14 @@ export default function Mission() {
           <div>
             <p className="surtitre mb-5 text-[10px] sm:text-xs">À propos</p>
 
-            <h2 className="titre-massif text-[11vw] leading-[0.86] sm:text-6xl lg:text-7xl">
+            <h2 className="titre-massif text-[7.5vw] leading-[0.86] sm:text-[3rem] lg:text-[3.75rem]">
               <TexteRevele texte={MISSION.titre} decalage={26} />
             </h2>
 
             <div
               data-anim="barre"
               className="mt-7 h-[3px] w-40 bg-f2f-yellow"
-              style={{ boxShadow: '0 0 20px rgba(255,197,1,0.5)' }}
+              style={{ boxShadow: '0 0 20px rgba(228,181,49,0.5)' }}
             />
 
             <p className="mt-8 max-w-md font-condensed text-xl uppercase leading-snug tracking-wide text-f2f-yellow sm:text-2xl">
@@ -108,7 +108,7 @@ export default function Mission() {
 
         {/* Nos valeurs */}
         <div data-anim="valeurs" className="mt-24">
-          <h3 className="titre-massif mb-12 text-center text-[13vw] leading-none text-f2f-white/90 sm:text-5xl lg:text-6xl">
+          <h3 className="titre-massif mb-12 text-center text-[8.5vw] leading-none text-f2f-white/90 sm:text-[2.25rem] lg:text-[3rem]">
             Nos valeurs
           </h3>
 

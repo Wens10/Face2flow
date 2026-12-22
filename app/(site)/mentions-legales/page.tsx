@@ -15,7 +15,7 @@ export default function PageMentionsLegales() {
     <>
       <EnTetePage surtitre="Informations" titre="Mentions légales" />
 
-      <section className="border-t border-f2f-yellow/15 bg-f2f-ink py-16 sm:py-20">
+      <section className="bg-f2f-black py-16 sm:py-20">
         <div className="conteneur-f2f mx-auto max-w-3xl space-y-12">
           <section>
             <h2 className="font-condensed text-2xl uppercase tracking-[0.12em] text-f2f-yellow">

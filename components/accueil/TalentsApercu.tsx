@@ -9,7 +9,7 @@ export default function TalentsApercu({ talents }: { talents: Talent[] }) {
   return (
     <section
       id="talents"
-      className="relative scroll-mt-24 border-t border-f2f-yellow/15 bg-f2f-black py-20 sm:py-28"
+      className="relative scroll-mt-24 bg-f2f-black py-20 sm:py-28"
     >
       <div className="conteneur-f2f">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -17,7 +17,7 @@ export default function TalentsApercu({ talents }: { talents: Talent[] }) {
             <p className="surtitre mb-4 text-[10px] sm:text-xs">
               Notre communauté de créateurs
             </p>
-            <h2 className="titre-massif text-[12vw] leading-[0.84] sm:text-6xl lg:text-7xl">
+            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
               Talents
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-f2f-mist">
@@ -26,7 +26,7 @@ export default function TalentsApercu({ talents }: { talents: Talent[] }) {
             </p>
           </div>
 
-          <Link href="/talents" className="btn-f2f-contour" data-magnetique>
+          <Link href="/talents" className="btn-f2f-contour">
             Tous les talents
           </Link>
         </div>

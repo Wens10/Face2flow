@@ -158,8 +158,8 @@ export default function TransitionPages() {
             style={{
               background:
                 i % 2 === 0
-                  ? 'linear-gradient(180deg, #FFC501 0%, #0a0a0a 65%)'
-                  : 'linear-gradient(180deg, #0a0a0a 0%, #FFC501 100%)',
+                  ? 'linear-gradient(180deg, #e4b531 0%, #0a0a0a 65%)'
+                  : 'linear-gradient(180deg, #0a0a0a 0%, #e4b531 100%)',
               transform: couvre ? 'translateY(0%)' : 'translateY(-101%)',
               transition: `transform ${
                 couvre ? DUREE_COUVRE : DUREE_DECOUVRE
@@ -185,7 +185,7 @@ export default function TransitionPages() {
       <div
         className="absolute inset-x-0 h-[3px] bg-f2f-white/80"
         style={{
-          boxShadow: '0 0 26px 6px rgba(255,197,1,0.75)',
+          boxShadow: '0 0 26px 6px rgba(228,181,49,0.75)',
           top: couvre ? '100%' : '0%',
           transition: `top ${DUREE_COUVRE + 80}ms cubic-bezier(0.76, 0, 0.24, 1)`,
         }}

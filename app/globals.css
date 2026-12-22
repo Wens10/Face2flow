@@ -10,9 +10,11 @@
   --f2f-black: #000000;
   --f2f-ink: #0a0a0a;
   --f2f-coal: #111111;
-  --f2f-yellow: #ffc501;
-  --f2f-gold: #ffd700;
-  --f2f-amber: #ffc800;
+  /* Jaune F2F adouci : même teinte que le #ffc501 d'origine, moins saturé et
+     moins lumineux, pour qu'il ne sature pas l'écran sur fond noir. */
+  --f2f-yellow: #e4b531;
+  --f2f-gold: #efc656;
+  --f2f-amber: #c99c22;
   --f2f-white: #ffffff;
   --f2f-grey: #aaaaaa;
   --f2f-mist: #cccccc;
@@ -63,11 +65,11 @@
     background: var(--f2f-black);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 197, 1, 0.35);
+    background: rgba(228, 181, 49, 0.35);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 197, 1, 0.65);
+    background: rgba(228, 181, 49, 0.65);
   }
 
   /* Focus visible accessible, jamais supprimé */
@@ -126,7 +128,7 @@
   /* Encadré béton / affiche */
   .surface-beton {
     @apply relative bg-f2f-coal/70 bg-concrete backdrop-blur-sm;
-    border: 1px solid rgba(255, 197, 1, 0.14);
+    border: 1px solid rgba(228, 181, 49, 0.14);
   }
 
   /* Reflet holographique qui balaie une carte */
@@ -146,7 +148,7 @@
   /* Lignes de scan en surimpression */
   .lignes-scan {
     @apply pointer-events-none absolute inset-0 bg-scan-lines;
-    mix-blend-mode: overlay;
+    opacity: 0.5;
   }
 
   /* Conteneur de page */
@@ -159,7 +161,7 @@
     @apply inline-block border-2 border-f2f-yellow px-3 py-1
            font-condensed text-[11px] uppercase tracking-[0.3em] text-f2f-yellow;
     transform: rotate(-6deg);
-    box-shadow: 0 0 18px rgba(255, 197, 1, 0.22);
+    box-shadow: 0 0 18px rgba(228, 181, 49, 0.22);
   }
 }
 
@@ -186,18 +188,8 @@
   will-change: transform;
 }
 
-/* ========================================================================== */
-/*  Curseur personnalisé                                                      */
-/* ========================================================================== */
-
-/* Masqué sur tactile / petits écrans : on garde le curseur système */
-@media (hover: hover) and (pointer: fine) {
-  body.curseur-f2f,
-  body.curseur-f2f a,
-  body.curseur-f2f button {
-    cursor: none;
-  }
-}
+/* Le curseur reste celui du système : un curseur dessiné n'apparaît pas dans
+   tous les navigateurs, et le visiteur se retrouve sans repère. */
 
 /* ========================================================================== */
 /*  Emplacements publicitaires AdSense                                        */
@@ -255,12 +247,12 @@
 
 .contenu-article img {
   @apply my-10 w-full;
-  border: 1px solid rgba(255, 197, 1, 0.18);
+  border: 1px solid rgba(228, 181, 49, 0.18);
 }
 
 .contenu-article iframe {
   @apply my-10 aspect-video w-full;
-  border: 1px solid rgba(255, 197, 1, 0.18);
+  border: 1px solid rgba(228, 181, 49, 0.18);
 }
 
 /* Modèle « Interview » : questions en jaune, réponses en blanc */

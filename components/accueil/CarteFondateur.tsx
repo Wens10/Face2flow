@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
  *
  *   • inclinaison 3D qui suit la souris (et le gyroscope sur mobile)
  *   • reflet holographique jaune qui balaie la carte au survol
- *   • bordure néon #FFC501 qui pulse
+ *   • bordure néon #e4b531 qui pulse
  *   • nom géant en contour, qui se remplit de jaune à l'apparition / au survol
  *   • rôle écrit lettre par lettre avec curseur clignotant
  *   • badge « CO-FONDATEUR » en tampon légèrement de travers
@@ -122,7 +122,7 @@ export default function CarteFondateur({
   return (
     <div
       ref={carte}
-      data-magnetique
+     
       tabIndex={0}
       role="group"
       aria-label={`${fondateur.nom} — ${fondateur.titre}`}
@@ -132,14 +132,14 @@ export default function CarteFondateur({
       onBlur={() => setSurvole(false)}
       onClick={() => setOuvertTactile((v) => !v)}
       className={cn(
-        'groupe-carte relative h-full w-full overflow-hidden bg-f2f-coal',
-        !mouvementReduit && 'animate-pulse-neon',
+        'groupe-carte relative flex h-full w-full flex-col justify-end overflow-hidden bg-f2f-coal',
         className,
       )}
       style={{
         transformStyle: 'preserve-3d',
         willChange: 'transform',
-        border: '1px solid rgba(255,197,1,0.5)',
+        border: '1px solid rgba(228,181,49,0.38)',
+        contain: 'paint',
       }}
     >
       {/* Portrait */}
@@ -168,7 +168,7 @@ export default function CarteFondateur({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [.groupe-carte:hover_&]:opacity-100"
         style={{
           background:
-            'radial-gradient(420px circle at var(--holo-x, 50%) var(--holo-y, 50%), rgba(255,197,1,0.3), transparent 62%)',
+            'radial-gradient(420px circle at var(--holo-x, 50%) var(--holo-y, 50%), rgba(228,181,49,0.3), transparent 62%)',
           mixBlendMode: 'overlay',
         }}
       />
@@ -181,15 +181,16 @@ export default function CarteFondateur({
         </span>
       </div>
 
-      {/* Contenu texte */}
+      {/* Contenu texte : en flux, aligné en bas, pour qu'il ne puisse jamais
+          recouvrir le nom quand la description se déplie. */}
       <div
-        className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6"
+        className="relative z-10 max-h-full overflow-hidden p-5 sm:p-6"
         style={{ transform: 'translateZ(40px)' }}
       >
-        {/* Nom géant : contour, puis rempli de jaune */}
+        {/* Nom : contour, puis rempli de jaune */}
         <h3
           className={cn(
-            'titre-massif titre-contour text-[16vw] leading-[0.82] sm:text-[4.2rem] lg:text-[3.4rem] xl:text-[4rem]',
+            'titre-massif titre-contour text-[2rem] leading-[0.9] sm:text-[2.4rem] lg:text-[2.2rem] xl:text-[2.6rem]',
             actif && 'est-rempli',
           )}
         >
@@ -197,7 +198,7 @@ export default function CarteFondateur({
         </h3>
 
         {/* Rôle écrit lettre par lettre */}
-        <p className="mt-3 min-h-[2.6em] font-condensed text-base uppercase leading-snug tracking-[0.14em] text-f2f-white sm:text-lg">
+        <p className="mt-3 min-h-[2.6em] font-condensed text-sm uppercase leading-snug tracking-[0.12em] text-f2f-white sm:text-base">
           <TexteMachine
             texte={fondateur.titre}
             actif={actif}

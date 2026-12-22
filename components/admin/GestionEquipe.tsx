@@ -97,7 +97,7 @@ export default function GestionEquipe({
     <div className="space-y-7">
       <header>
         <p className="surtitre text-[10px]">Les fondateurs</p>
-        <h1 className="titre-massif mt-3 text-5xl sm:text-6xl">Équipe</h1>
+        <h1 className="titre-massif mt-3 text-[2.25rem] sm:text-[3rem]">Équipe</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-f2f-grey">
           Les fiches affichées dans la section « Les fondateurs » de la page
           d&apos;accueil. L&apos;ordre d&apos;affichage est Mike (1), Wens (2, au

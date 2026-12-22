@@ -23,7 +23,7 @@ export default async function PageAdmin() {
       <header className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="surtitre text-[10px]">Tableau de bord</p>
-          <h1 className="titre-massif mt-3 text-5xl sm:text-6xl">Articles</h1>
+          <h1 className="titre-massif mt-3 text-[2.25rem] sm:text-[3rem]">Articles</h1>
           <p className="mt-3 text-sm text-f2f-grey">
             Rédigez, programmez et publiez. La publication déclenche la
             revalidation du site.

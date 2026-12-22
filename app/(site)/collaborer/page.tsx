@@ -34,9 +34,9 @@ export default function PageCollaborer() {
       />
 
       {/* Pourquoi collaborer */}
-      <section className="border-t border-f2f-yellow/15 bg-f2f-ink py-20 sm:py-24">
+      <section className="bg-f2f-black py-20 sm:py-24">
         <div className="conteneur-f2f">
-          <h2 className="titre-massif text-[10vw] leading-[0.86] sm:text-5xl lg:text-6xl">
+          <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
             Pourquoi collaborer avec nous ?
           </h2>
 
@@ -62,10 +62,10 @@ export default function PageCollaborer() {
       </section>
 
       {/* Comment collaborer + formulaire */}
-      <section className="border-t border-f2f-yellow/15 bg-f2f-black py-20 sm:py-24">
+      <section className="bg-f2f-black py-20 sm:py-24">
         <div className="conteneur-f2f grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
           <div>
-            <h2 className="titre-massif text-[10vw] leading-[0.86] sm:text-5xl lg:text-6xl">
+            <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
               Comment collaborer ?
             </h2>
 
@@ -153,9 +153,9 @@ export default function PageCollaborer() {
 
       {/* Ils ont collaboré avec nous */}
       {TEMOIGNAGES.length > 0 && (
-        <section className="border-t border-f2f-yellow/15 bg-f2f-ink py-20 sm:py-24">
+        <section className="bg-f2f-black py-20 sm:py-24">
           <div className="conteneur-f2f">
-            <h2 className="titre-massif text-[10vw] leading-[0.86] sm:text-5xl lg:text-6xl">
+            <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
               Ils ont collaboré avec nous
             </h2>
 

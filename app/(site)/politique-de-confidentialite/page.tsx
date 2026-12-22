@@ -85,7 +85,7 @@ export default function PagePolitique() {
     <>
       <EnTetePage surtitre="Vos données" titre="Politique de confidentialité" />
 
-      <section className="border-t border-f2f-yellow/15 bg-f2f-ink py-16 sm:py-20">
+      <section className="bg-f2f-black py-16 sm:py-20">
         <div className="conteneur-f2f mx-auto max-w-3xl space-y-12">
           {SECTIONS.map((section) => (
             <section key={section.titre}>

@@ -119,22 +119,22 @@ export default async function PageArticle({
       />
 
       {/* Pub + retour + articles liés */}
-      <section className="border-t border-f2f-yellow/15 bg-f2f-black py-16">
+      <section className="bg-f2f-black py-16">
         <div className="conteneur-f2f">
           <EmplacementAdSense className="mb-16" />
 
           <div className="flex flex-wrap items-center justify-between gap-5">
-            <Link href="/articles" className="btn-f2f-contour" data-magnetique>
+            <Link href="/articles" className="btn-f2f-contour">
               ← Tous les articles
             </Link>
-            <Link href="/collaborer" className="btn-f2f" data-magnetique>
+            <Link href="/collaborer" className="btn-f2f">
               Collaborer avec Face2Flow
             </Link>
           </div>
 
           {lies.length > 0 && (
             <div className="mt-16">
-              <h2 className="titre-massif mb-9 text-4xl lg:text-5xl">
+              <h2 className="titre-massif mb-9 text-[1.875rem] lg:text-[2.25rem]">
                 À lire aussi
               </h2>
               <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

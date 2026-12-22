@@ -21,7 +21,7 @@ export default function Marquee({
   return (
     <div
       className={cn(
-        'relative flex w-full overflow-hidden border-y border-f2f-yellow/25 bg-f2f-ink/80 py-3',
+        'relative flex w-full overflow-hidden border-y border-f2f-yellow/25 bg-f2f-black/80 py-3',
         className,
       )}
       aria-hidden="true"

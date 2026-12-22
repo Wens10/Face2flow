@@ -33,7 +33,7 @@ export default function ModelePortrait({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(60% 60% at 80% 10%, rgba(255,197,1,0.18), transparent 70%)',
+              'radial-gradient(60% 60% at 80% 10%, rgba(228,181,49,0.18), transparent 70%)',
           }}
         />
 
@@ -43,7 +43,7 @@ export default function ModelePortrait({
               Portrait — {article.categorie}
             </span>
 
-            <h1 className="titre-massif text-[13vw] leading-[0.84] sm:text-7xl lg:text-8xl">
+            <h1 className="titre-massif text-[8.5vw] leading-[0.84] sm:text-[3.75rem] lg:text-[4.5rem]">
               {talent?.nom ?? article.titre}
             </h1>
 
@@ -73,7 +73,7 @@ export default function ModelePortrait({
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-magnetique
+                   
                     className="border border-f2f-yellow/60 px-4 py-2 font-condensed text-xs uppercase tracking-[0.22em] text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black"
                   >
                     {nom}
@@ -113,7 +113,7 @@ export default function ModelePortrait({
         </div>
       </header>
 
-      <div className="border-t border-f2f-yellow/15 bg-f2f-ink py-16 sm:py-20">
+      <div className="bg-f2f-black py-16 sm:py-20">
         <div className="conteneur-f2f mx-auto max-w-3xl">
           {youtube && (
             <div className="mb-12 aspect-video w-full border border-f2f-yellow/25">

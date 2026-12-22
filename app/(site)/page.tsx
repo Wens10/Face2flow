@@ -13,7 +13,6 @@ import Videos from '@/components/accueil/Videos';
 import Moments from '@/components/accueil/Moments';
 import TalentsApercu from '@/components/accueil/TalentsApercu';
 import ArticlesApercu from '@/components/accueil/ArticlesApercu';
-import Marquee from '@/components/shell/Marquee';
 
 export const metadata: Metadata = {
   title: `${SITE.nom} — ${SITE.accrocheCourte}`,
@@ -42,7 +41,6 @@ export default async function PageAccueil() {
     <>
       <Hero />
 
-      <Marquee mots={MARQUEE} />
 
       <Mission />
 
@@ -52,7 +50,6 @@ export default async function PageAccueil() {
 
       <Moments moments={moments} />
 
-      <Marquee mots={MARQUEE} vitesse="lente" inverse />
 
       <TalentsApercu talents={talents} />
 

@@ -2,13 +2,13 @@ import EnTete from '@/components/shell/EnTete';
 import PiedDePage from '@/components/shell/PiedDePage';
 import Loader from '@/components/shell/Loader';
 import Grain from '@/components/shell/Grain';
-import CurseurMagnetique from '@/components/shell/CurseurMagnetique';
 import TransitionPages from '@/components/shell/TransitionPages';
 import FournisseurScroll from '@/components/shell/FournisseurScroll';
 
 /**
  * Habillage du site public : scroll fluide, loader d'entrée, grain animé,
- * curseur magnétique, transitions de page, en-tête et pied de page.
+ * transitions de page, en-tête et pied de page. Le curseur reste celui du
+ * système : un curseur dessiné disparaît dans certains navigateurs.
  * L'espace /admin n'en hérite pas (il a son propre layout, plus sobre).
  */
 export default function LayoutSite({
@@ -20,7 +20,6 @@ export default function LayoutSite({
     <FournisseurScroll>
       <Loader />
       <Grain />
-      <CurseurMagnetique />
       <TransitionPages />
 
       <a

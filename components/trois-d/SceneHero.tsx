@@ -19,7 +19,7 @@ import { BlendFunction } from 'postprocessing';
 import * as THREE from 'three';
 import type { NiveauQualite } from '@/lib/hooks';
 
-const JAUNE = '#FFC501';
+const JAUNE = '#e4b531';
 
 /* ────────────────────────── Micro Face2Flow ───────────────────────────────
    Construit entièrement en géométrie procédurale (aucun fichier à charger) :
@@ -126,68 +126,6 @@ function Micro({ qualite }: { qualite: NiveauQualite }) {
   );
 }
 
-/* ─────────────────────── Particules jaunes flottantes ─────────────────────── */
-
-function Particules({ nombre }: { nombre: number }) {
-  const points = useRef<THREE.Points>(null);
-
-  const { positions, tailles } = useMemo(() => {
-    const positions = new Float32Array(nombre * 3);
-    const tailles = new Float32Array(nombre);
-
-    for (let i = 0; i < nombre; i++) {
-      // Répartition dans une coquille sphérique autour du micro
-      const rayon = 2.2 + Math.random() * 4.2;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-
-      positions[i * 3] = rayon * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = (Math.random() - 0.4) * 6;
-      positions[i * 3 + 2] = rayon * Math.sin(phi) * Math.sin(theta) * 0.6;
-      tailles[i] = 0.02 + Math.random() * 0.055;
-    }
-
-    return { positions, tailles };
-  }, [nombre]);
-
-  useFrame((state, delta) => {
-    if (!points.current) return;
-    points.current.rotation.y += delta * 0.045;
-    // Respiration verticale très légère
-    points.current.position.y =
-      Math.sin(state.clock.elapsedTime * 0.35) * 0.12;
-  });
-
-  return (
-    <points ref={points}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-          count={nombre}
-          itemSize={3}
-        />
-        <bufferAttribute
-          attach="attributes-size"
-          args={[tailles, 1]}
-          count={nombre}
-          itemSize={1}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        color={JAUNE}
-        size={0.055}
-        sizeAttenuation
-        transparent
-        opacity={0.85}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-        toneMapped={false}
-      />
-    </points>
-  );
-}
-
 /* ─────────────── Parallaxe douce de la caméra avec la souris ──────────────── */
 
 function CameraParallaxe() {
@@ -220,7 +158,6 @@ export default function SceneHero({
   qualite?: NiveauQualite;
 }) {
   const complet = qualite === 'elevee';
-  const nombreParticules = complet ? 900 : 320;
 
   return (
     <Canvas
@@ -250,24 +187,25 @@ export default function SceneHero({
       <pointLight position={[-4, 1.5, -3]} intensity={28} color="#3aa2ff" />
       <pointLight position={[0, -2, 3]} intensity={14} color={JAUNE} />
 
-      <Float
-        speed={1.1}
-        rotationIntensity={0.18}
-        floatIntensity={0.55}
-        floatingRange={[-0.1, 0.1]}
-      >
-        <Micro qualite={qualite} />
-      </Float>
-
-      <Particules nombre={nombreParticules} />
+      {/* Échelle réduite : le micro doit accompagner le titre, pas l'écraser. */}
+      <group scale={0.72}>
+        <Float
+          speed={1.1}
+          rotationIntensity={0.18}
+          floatIntensity={0.55}
+          floatingRange={[-0.1, 0.1]}
+        >
+          <Micro qualite={qualite} />
+        </Float>
+      </group>
 
       <CameraParallaxe />
 
       {/* Post-traitement : bloom toujours, le reste seulement en qualité élevée */}
       <EffectComposer enableNormalPass={false}>
         <Bloom
-          intensity={complet ? 1.15 : 0.7}
-          luminanceThreshold={0.22}
+          intensity={complet ? 0.72 : 0.45}
+          luminanceThreshold={0.3}
           luminanceSmoothing={0.85}
           mipmapBlur
         />

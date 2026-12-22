@@ -49,7 +49,7 @@ export default function ModeleInterview({
             Interview — {article.categorie}
           </span>
 
-          <h1 className="titre-massif max-w-5xl text-[11vw] leading-[0.86] sm:text-6xl lg:text-7xl">
+          <h1 className="titre-massif max-w-5xl text-[7.5vw] leading-[0.86] sm:text-[3rem] lg:text-[3.75rem]">
             {article.titre}
           </h1>
 
@@ -61,7 +61,7 @@ export default function ModeleInterview({
         </div>
       </header>
 
-      <div className="border-t border-f2f-yellow/15 bg-f2f-ink py-16 sm:py-20">
+      <div className="bg-f2f-black py-16 sm:py-20">
         <div className="conteneur-f2f grid gap-12 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-16">
           {/* Fiche de l'invité */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
@@ -97,7 +97,7 @@ export default function ModeleInterview({
                   href={talent.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-magnetique
+                 
                   className="mt-5 inline-block border border-f2f-yellow/60 px-4 py-2 font-condensed text-xs uppercase tracking-[0.22em] text-f2f-yellow transition-colors hover:bg-f2f-yellow hover:text-f2f-black"
                 >
                   Instagram

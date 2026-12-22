@@ -24,7 +24,7 @@ export default function ModeleActu({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(60% 50% at 15% 0%, rgba(255,197,1,0.14), transparent 70%)',
+              'radial-gradient(60% 50% at 15% 0%, rgba(228,181,49,0.14), transparent 70%)',
           }}
         />
 
@@ -33,7 +33,7 @@ export default function ModeleActu({
             {article.categorie}
           </span>
 
-          <h1 className="titre-massif text-[11vw] leading-[0.86] sm:text-5xl lg:text-6xl">
+          <h1 className="titre-massif text-[7.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
             {article.titre}
           </h1>
 
@@ -61,7 +61,7 @@ export default function ModeleActu({
         </div>
       </header>
 
-      <div className="bg-f2f-ink py-14 sm:py-16">
+      <div className="bg-f2f-black py-14 sm:py-16">
         <div className="conteneur-f2f mx-auto max-w-3xl">
           {article.extrait && (
             <p className="mb-9 border-l-4 border-f2f-yellow pl-6 text-lg leading-relaxed text-f2f-white sm:text-xl">

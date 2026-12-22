@@ -58,7 +58,7 @@ export default function ListeArticles({
                 type="button"
                 onClick={() => setCategorie(valeur)}
                 aria-pressed={categorie === valeur}
-                data-magnetique
+               
                 className={cn(
                   'border px-4 py-2 font-condensed text-sm uppercase tracking-[0.18em] transition-colors',
                   categorie === valeur

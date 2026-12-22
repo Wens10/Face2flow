@@ -9,7 +9,7 @@ export default function ArticlesApercu({ articles }: { articles: Article[] }) {
   return (
     <section
       id="articles"
-      className="relative scroll-mt-24 border-t border-f2f-yellow/15 bg-f2f-ink py-20 sm:py-28"
+      className="relative scroll-mt-24 bg-f2f-black py-20 sm:py-28"
     >
       <div className="pointer-events-none absolute inset-0 bg-concrete" />
 
@@ -19,12 +19,12 @@ export default function ArticlesApercu({ articles }: { articles: Article[] }) {
             <p className="surtitre mb-4 text-[10px] sm:text-xs">
               Reportages & interviews
             </p>
-            <h2 className="titre-massif text-[12vw] leading-[0.84] sm:text-6xl lg:text-7xl">
+            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
               Derniers articles
             </h2>
           </div>
 
-          <Link href="/articles" className="btn-f2f-contour" data-magnetique>
+          <Link href="/articles" className="btn-f2f-contour">
             Tous les articles
           </Link>
         </div>

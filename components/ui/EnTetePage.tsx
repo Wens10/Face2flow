@@ -22,7 +22,7 @@ export default function EnTetePage({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(70% 60% at 20% 0%, rgba(255,197,1,0.16), transparent 70%)',
+            'radial-gradient(70% 60% at 20% 0%, rgba(228,181,49,0.16), transparent 70%)',
         }}
       />
       <div aria-hidden="true" className="lignes-scan opacity-30" />
@@ -30,7 +30,7 @@ export default function EnTetePage({
       <div className="conteneur-f2f relative">
         <p className="surtitre mb-5 text-[10px] sm:text-xs">{surtitre}</p>
 
-        <h1 className="titre-massif text-[14vw] leading-[0.84] sm:text-7xl lg:text-8xl">
+        <h1 className="titre-massif text-[10.5vw] leading-[0.84] sm:text-[3.75rem] lg:text-[4.5rem]">
           <TexteRevele texte={titre} decalage={22} />
         </h1>
 

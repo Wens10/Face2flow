@@ -211,7 +211,7 @@ export default function FormulaireCollaborer() {
           name="consent"
           type="checkbox"
           required
-          className="mt-1 h-4 w-4 accent-[#FFC501]"
+          className="mt-1 h-4 w-4 accent-[#e4b531]"
         />
         <label htmlFor="consent" className="text-xs leading-relaxed text-f2f-grey">
           J&apos;accepte que mes données soient utilisées pour me recontacter.
@@ -223,7 +223,7 @@ export default function FormulaireCollaborer() {
       <button
         type="submit"
         disabled={etat === 'envoi'}
-        data-magnetique
+       
         className="btn-f2f w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
         {etat === 'envoi' ? 'Envoi en cours…' : 'Envoyer ma proposition'}

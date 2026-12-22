@@ -17,7 +17,7 @@ export default function PageIntrouvable() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 55% at 50% 40%, rgba(255,197,1,0.16), transparent 70%)',
+            'radial-gradient(60% 55% at 50% 40%, rgba(228,181,49,0.16), transparent 70%)',
         }}
       />
 

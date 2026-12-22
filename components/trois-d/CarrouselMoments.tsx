@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import type { Moment } from '@/lib/types';
 import type { NiveauQualite } from '@/lib/hooks';
 
-const JAUNE = '#FFC501';
+const JAUNE = '#e4b531';
 const RAYON = 5.1;
 
 /* ───────────────────── Géométrie de plan légèrement courbé ─────────────────

@@ -47,12 +47,14 @@ export default function PileFondateurs({
                 key={fondateur.id}
                 className="absolute inset-0"
                 style={{ zIndex: 10 - position }}
-                initial={{ scale: 0.9, y: 26, opacity: 0 }}
+                initial={{ scale: 0.9, y: -26, opacity: 0 }}
                 animate={{
                   scale: 1 - position * 0.055,
-                  y: position * 16,
+                  // Les cartes du dessous débordent vers le HAUT : vers le bas,
+                  // leurs noms apparaissaient sous celui de la carte du dessus.
+                  y: -position * 14,
                   rotate: dessus ? 0 : position % 2 === 0 ? 2.5 : -2.5,
-                  opacity: 1,
+                  opacity: dessus ? 1 : 0.5,
                 }}
                 exit={{
                   x: sortie * 420,
@@ -77,6 +79,15 @@ export default function PileFondateurs({
                   index={position}
                   gyroscope={dessus}
                 />
+
+                {/* Voile sur les cartes du dessous : on ne doit lire qu'un
+                    seul nom à la fois. */}
+                {!dessus && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-f2f-black/70"
+                  />
+                )}
               </motion.div>
             );
           })}
@@ -101,7 +112,7 @@ export default function PileFondateurs({
               className="h-1.5 w-6 transition-colors duration-300"
               style={{
                 background:
-                  f.id === pile[0]?.id ? '#FFC501' : 'rgba(255,255,255,0.18)',
+                  f.id === pile[0]?.id ? '#e4b531' : 'rgba(255,255,255,0.18)',
               }}
             />
           ))}
