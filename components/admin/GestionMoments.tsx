@@ -507,7 +507,7 @@ export default function GestionMoments({
     <div className="space-y-7">
       <header>
         <p className="surtitre text-[10px]">Backstage</p>
-        <h1 className="titre-massif mt-3 text-[2.25rem] sm:text-[3rem]">Moments F2F</h1>
+        <h1 className="titre-massif mt-3 text-[1.95rem] sm:text-[2.5rem]">Moments F2F</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-f2f-grey">
           Ajoutez les photos et les vidéos de chaque tournage. Elles alimentent
           le carrousel 3D de la page d&apos;accueil. Les photos sont compressées

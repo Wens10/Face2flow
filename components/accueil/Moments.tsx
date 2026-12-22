@@ -27,21 +27,12 @@ export default function Moments({ moments }: { moments: Moment[] }) {
       id="moments"
       className="relative scroll-mt-24 overflow-hidden bg-f2f-black py-20 sm:py-28"
     >
-      {/* Halo de fond */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(50% 50% at 50% 45%, rgba(228,181,49,0.12), transparent 72%)',
-        }}
-      />
 
       <div className="conteneur-f2f relative">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="surtitre mb-4 text-[10px] sm:text-xs">Backstage</p>
-            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
+            <h2 className="titre-massif text-[8vw] leading-[0.95] sm:text-[2.5rem] lg:text-[3.1rem]">
               <TexteRevele texte="Moments F2F" decalage={24} />
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-f2f-mist">

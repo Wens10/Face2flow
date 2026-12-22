@@ -28,14 +28,6 @@ export default function ModelePortrait({
   return (
     <article>
       <header className="relative overflow-hidden bg-f2f-black pb-16 pt-32 sm:pt-40">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(60% 60% at 80% 10%, rgba(228,181,49,0.18), transparent 70%)',
-          }}
-        />
 
         <div className="conteneur-f2f relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
           <div>
@@ -43,7 +35,7 @@ export default function ModelePortrait({
               Portrait — {article.categorie}
             </span>
 
-            <h1 className="titre-massif text-[8.5vw] leading-[0.84] sm:text-[3.75rem] lg:text-[4.5rem]">
+            <h1 className="titre-massif text-[7.5vw] leading-[0.95] sm:text-[3.1rem] lg:text-[3.6rem]">
               {talent?.nom ?? article.titre}
             </h1>
 

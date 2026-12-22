@@ -67,7 +67,7 @@ export default function Hero() {
             Média culturel nouvelle génération
           </p>
 
-          <h1 className="titre-massif text-[8.5vw] leading-[0.88] sm:text-[6.8vw] lg:text-[4.2rem] xl:text-[4.9rem]">
+          <h1 className="titre-massif text-[7.5vw] leading-[0.98] sm:text-[5.6vw] lg:text-[3.4rem] xl:text-[4rem]">
             <TexteRevele
               texte={SITE.accrocheCourte}
               as="span"

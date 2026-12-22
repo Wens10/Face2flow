@@ -181,7 +181,7 @@ export default function EnTete() {
                   <Link
                     href={lien.href}
                     className={cn(
-                      'titre-massif block py-1 text-[8.5vw] leading-none transition-colors sm:text-[3rem]',
+                      'titre-massif block py-1 text-[7.5vw] leading-[0.98] transition-colors sm:text-[2.5rem]',
                       estActif(lien.href)
                         ? 'text-f2f-yellow'
                         : 'text-f2f-white hover:text-f2f-yellow',

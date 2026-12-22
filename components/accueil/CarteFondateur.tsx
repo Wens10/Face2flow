@@ -190,7 +190,7 @@ export default function CarteFondateur({
         {/* Nom : contour, puis rempli de jaune */}
         <h3
           className={cn(
-            'titre-massif titre-contour text-[2rem] leading-[0.9] sm:text-[2.4rem] lg:text-[2.2rem] xl:text-[2.6rem]',
+            'titre-massif titre-contour text-[1.75rem] leading-[1] tracking-[0.16em] sm:text-[2.05rem] lg:text-[1.9rem] xl:text-[2.2rem]',
             actif && 'est-rempli',
           )}
         >

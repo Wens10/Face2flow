@@ -10,6 +10,7 @@ import {
 import EnTetePage from '@/components/ui/EnTetePage';
 import FormulaireCollaborer from '@/components/collaborer/FormulaireCollaborer';
 import Faq from '@/components/collaborer/Faq';
+import Icone from '@/components/ui/Icone';
 
 export const metadata: Metadata = {
   title: 'Collaborer avec Face2Flow',
@@ -36,7 +37,7 @@ export default function PageCollaborer() {
       {/* Pourquoi collaborer */}
       <section className="bg-f2f-black py-20 sm:py-24">
         <div className="conteneur-f2f">
-          <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
+          <h2 className="titre-massif text-[7.5vw] leading-[0.96] sm:text-[1.95rem] lg:text-[2.5rem]">
             Pourquoi collaborer avec nous ?
           </h2>
 
@@ -46,8 +47,8 @@ export default function PageCollaborer() {
                 key={raison.titre}
                 className="groupe-carte surface-beton reflet-holo relative overflow-hidden p-8 transition-transform duration-500 hover:-translate-y-2"
               >
-                <span aria-hidden="true" className="text-4xl">
-                  {raison.emoji}
+                <span className="flex h-12 w-12 items-center justify-center border border-f2f-yellow/40 bg-f2f-black/60">
+                  <Icone nom={raison.icone} className="h-6 w-6 text-f2f-yellow" />
                 </span>
                 <h3 className="mt-4 font-condensed text-2xl uppercase tracking-[0.1em] text-f2f-white">
                   {raison.titre}
@@ -65,7 +66,7 @@ export default function PageCollaborer() {
       <section className="bg-f2f-black py-20 sm:py-24">
         <div className="conteneur-f2f grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
           <div>
-            <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
+            <h2 className="titre-massif text-[7.5vw] leading-[0.96] sm:text-[1.95rem] lg:text-[2.5rem]">
               Comment collaborer ?
             </h2>
 
@@ -155,7 +156,7 @@ export default function PageCollaborer() {
       {TEMOIGNAGES.length > 0 && (
         <section className="bg-f2f-black py-20 sm:py-24">
           <div className="conteneur-f2f">
-            <h2 className="titre-massif text-[8.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
+            <h2 className="titre-massif text-[7.5vw] leading-[0.96] sm:text-[1.95rem] lg:text-[2.5rem]">
               Ils ont collaboré avec nous
             </h2>
 

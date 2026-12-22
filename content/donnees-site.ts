@@ -73,19 +73,19 @@ export const VALEURS: Valeur[] = [
     titre: 'Créativité',
     texte:
       "Nous célébrons l'innovation artistique et soutenons les approches originales qui repoussent les limites de l'expression créative.",
-    icone: '/svg/paint-mark-1-svgrepo-com.svg',
+    icone: 'creativite',
   },
   {
     titre: 'Communauté',
     texte:
       'Nous construisons des ponts entre les créateurs et leur public, créant un écosystème culturel vivant et inclusif.',
-    icone: '/svg/teamwork-svgrepo-com.svg',
+    icone: 'communaute',
   },
   {
     titre: 'Authenticité',
     texte:
       "Nous valorisons la sincérité et l'originalité dans chaque contenu que nous produisons, reflétant fidèlement la diversité de la culture urbaine.",
-    icone: '/svg/stars-line-svgrepo-com.svg',
+    icone: 'authenticite',
   },
 ];
 
@@ -355,19 +355,19 @@ export const MOMENTS: Moment[] = SLUGS_MOMENTS.map((slug, index) => ({
 
 export const RAISONS_COLLABORER = [
   {
-    emoji: '📣',
+    icone: 'visibilite' as const,
     titre: 'Visibilité',
     texte:
       "Faites connaître votre travail auprès d'une audience engagée passionnée de culture urbaine.",
   },
   {
-    emoji: '🤝',
+    icone: 'reseau' as const,
     titre: 'Réseau',
     texte:
       'Intégrez une communauté de créateurs et développez votre réseau professionnel.',
   },
   {
-    emoji: '⭐',
+    icone: 'reconnaissance' as const,
     titre: 'Reconnaissance',
     texte:
       "Bénéficiez d'interviews, de reportages et de contenus dédiés à votre travail.",

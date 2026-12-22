@@ -233,7 +233,7 @@ export default function EditeurArticle({
           >
             ← Tableau de bord
           </Link>
-          <h1 className="titre-massif mt-3 text-[1.875rem] sm:text-[2.25rem]">
+          <h1 className="titre-massif mt-3 text-[1.65rem] sm:text-[1.95rem]">
             {estNouveau ? 'Nouvel article' : 'Modifier l’article'}
           </h1>
         </div>

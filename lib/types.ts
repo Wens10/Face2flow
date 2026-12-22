@@ -1,3 +1,5 @@
+import type { NomIcone } from '@/components/ui/Icone';
+
 /** Types partagés entre le site public, l'espace admin et Supabase. */
 
 export type StatutArticle = 'brouillon' | 'publie' | 'programme';
@@ -87,7 +89,8 @@ export interface VideoVedette {
 export interface Valeur {
   titre: string;
   texte: string;
-  icone: string;
+  /** Nom d'une icône du jeu maison (components/ui/Icone.tsx). */
+  icone: NomIcone;
 }
 
 /** Une question de la FAQ de la page Collaborer. */

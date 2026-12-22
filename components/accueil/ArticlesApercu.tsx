@@ -19,7 +19,7 @@ export default function ArticlesApercu({ articles }: { articles: Article[] }) {
             <p className="surtitre mb-4 text-[10px] sm:text-xs">
               Reportages & interviews
             </p>
-            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
+            <h2 className="titre-massif text-[8vw] leading-[0.95] sm:text-[2.5rem] lg:text-[3.1rem]">
               Derniers articles
             </h2>
           </div>

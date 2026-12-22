@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import {
   AdaptiveDpr,
@@ -21,6 +21,46 @@ import type { NiveauQualite } from '@/lib/hooks';
 
 const JAUNE = '#e4b531';
 
+/* ───────────────────────── Position du pointeur ────────────────────────────
+   Le conteneur de la scène est en `pointer-events: none` (il passe derrière le
+   texte du hero), donc le canvas ne reçoit aucun événement : on suit le
+   pointeur sur la fenêtre et on regarde s'il est au-dessus du canvas.
+   Un objet de module, lu dans useFrame : aucun rendu React par mouvement.   */
+
+const pointeur = { x: 0, y: 0, dessus: false };
+
+function SuiviPointeur() {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+
+    const bouger = (evenement: PointerEvent) => {
+      const zone = canvas.getBoundingClientRect();
+      if (!zone.width || !zone.height) return;
+      const x = (evenement.clientX - zone.left) / zone.width;
+      const y = (evenement.clientY - zone.top) / zone.height;
+      pointeur.dessus = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+      pointeur.x = x * 2 - 1;
+      pointeur.y = -(y * 2 - 1);
+    };
+
+    const sortir = () => {
+      pointeur.dessus = false;
+    };
+
+    window.addEventListener('pointermove', bouger, { passive: true });
+    window.addEventListener('pointerleave', sortir);
+    return () => {
+      window.removeEventListener('pointermove', bouger);
+      window.removeEventListener('pointerleave', sortir);
+      pointeur.dessus = false;
+    };
+  }, [gl]);
+
+  return null;
+}
+
 /* ────────────────────────── Micro Face2Flow ───────────────────────────────
    Construit entièrement en géométrie procédurale (aucun fichier à charger) :
    une grille sphérique, un corps conique, un anneau néon et un pied.        */
@@ -30,29 +70,46 @@ function Micro({ qualite }: { qualite: NiveauQualite }) {
   const grille = useRef<THREE.Mesh>(null);
   const segments = qualite === 'elevee' ? 48 : 24;
 
-  // Le micro suit la souris : rotation amortie vers la position du pointeur.
-  useFrame((state, delta) => {
+  /** Angle de la rotation libre : il n'avance pas tant qu'on survole. */
+  const libre = useRef(0);
+
+  /**
+   * Au repos le micro tourne sur lui-même, très lentement et sans jamais
+   * s'arrêter. Quand le pointeur passe dessus, il se tourne vers lui : la
+   * rotation libre se met en pause, puis repart d'où elle en est restée.
+   */
+  useFrame((_, delta) => {
     if (!groupe.current) return;
 
-    const { pointer } = state;
-    const cibleY = pointer.x * 0.6;
-    const cibleX = -pointer.y * 0.32;
+    let cibleY: number;
+    let cibleX: number;
+
+    if (pointeur.dessus) {
+      cibleY = pointeur.x * 0.7;
+      cibleX = -pointeur.y * 0.3;
+      // On garde l'angle courant comme point de reprise
+      libre.current = groupe.current.rotation.y;
+    } else {
+      libre.current += delta * 0.14; // un tour en ~45 secondes
+      cibleY = libre.current;
+      cibleX = 0;
+    }
 
     groupe.current.rotation.y = THREE.MathUtils.damp(
       groupe.current.rotation.y,
       cibleY,
-      3,
+      pointeur.dessus ? 3 : 1.2,
       delta,
     );
     groupe.current.rotation.x = THREE.MathUtils.damp(
       groupe.current.rotation.x,
       cibleX,
-      3,
+      2,
       delta,
     );
 
-    // La grille tourne lentement sur elle-même
-    if (grille.current) grille.current.rotation.y += delta * 0.35;
+    // La grille tourne un peu plus vite que le corps, pour la profondeur
+    if (grille.current) grille.current.rotation.y += delta * 0.1;
   });
 
   return (
@@ -131,16 +188,18 @@ function Micro({ qualite }: { qualite: NiveauQualite }) {
 function CameraParallaxe() {
   const { camera } = useThree();
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
+    // Le canvas ne reçoit pas les événements : on lit le pointeur de la page.
+    const vise = pointeur.dessus;
     camera.position.x = THREE.MathUtils.damp(
       camera.position.x,
-      state.pointer.x * 0.8,
+      vise ? pointeur.x * 0.7 : 0,
       2.2,
       delta,
     );
     camera.position.y = THREE.MathUtils.damp(
       camera.position.y,
-      0.4 + state.pointer.y * 0.4,
+      0.4 + (vise ? pointeur.y * 0.35 : 0),
       2.2,
       delta,
     );
@@ -199,6 +258,7 @@ export default function SceneHero({
         </Float>
       </group>
 
+      <SuiviPointeur />
       <CameraParallaxe />
 
       {/* Post-traitement : bloom toujours, le reste seulement en qualité élevée */}

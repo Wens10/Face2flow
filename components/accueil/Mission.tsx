@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MISSION, VALEURS } from '@/content/donnees-site';
 import TexteRevele from '@/components/ui/TexteRevele';
+import Icone from '@/components/ui/Icone';
 import { useMouvementReduit } from '@/lib/hooks';
 
 /**
@@ -78,7 +79,7 @@ export default function Mission() {
           <div>
             <p className="surtitre mb-5 text-[10px] sm:text-xs">À propos</p>
 
-            <h2 className="titre-massif text-[7.5vw] leading-[0.86] sm:text-[3rem] lg:text-[3.75rem]">
+            <h2 className="titre-massif text-[6.5vw] leading-[0.96] sm:text-[2.5rem] lg:text-[3.1rem]">
               <TexteRevele texte={MISSION.titre} decalage={26} />
             </h2>
 
@@ -108,7 +109,7 @@ export default function Mission() {
 
         {/* Nos valeurs */}
         <div data-anim="valeurs" className="mt-24">
-          <h3 className="titre-massif mb-12 text-center text-[8.5vw] leading-none text-f2f-white/90 sm:text-[2.25rem] lg:text-[3rem]">
+          <h3 className="titre-massif mb-12 text-center text-[7.5vw] leading-[0.98] text-f2f-white/90 sm:text-[1.95rem] lg:text-[2.5rem]">
             Nos valeurs
           </h3>
 
@@ -123,14 +124,7 @@ export default function Mission() {
 
                 <div className="relative flex items-center gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-f2f-yellow/40 bg-f2f-black/60">
-                    <Image
-                      src={valeur.icone}
-                      alt=""
-                      width={26}
-                      height={26}
-                      aria-hidden="true"
-                      className="opacity-90"
-                    />
+                    <Icone nom={valeur.icone} className="h-6 w-6 text-f2f-yellow" />
                   </span>
                   <h4 className="font-condensed text-2xl uppercase tracking-[0.12em] text-f2f-white">
                     {valeur.titre}

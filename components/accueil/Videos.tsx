@@ -18,7 +18,7 @@ export default function Videos() {
             <p className="surtitre mb-4 text-[10px] sm:text-xs">
               Interviews & documentaires
             </p>
-            <h2 className="titre-massif text-[9.5vw] leading-[0.84] sm:text-[3rem] lg:text-[3.75rem]">
+            <h2 className="titre-massif text-[8vw] leading-[0.95] sm:text-[2.5rem] lg:text-[3.1rem]">
               Nos vidéos
             </h2>
           </div>

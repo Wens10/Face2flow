@@ -86,12 +86,14 @@
 @layer components {
   /* Titre massif condensé, typographie d'affiche */
   .titre-massif {
-    @apply font-display uppercase leading-[0.86] tracking-tightest text-f2f-white;
+    /* Une typo condensee a besoin d'air : sans un leger ecart entre les
+       lettres, les gros titres deviennent illisibles. */
+    @apply font-display uppercase leading-[0.95] tracking-[0.045em] text-f2f-white;
   }
 
   /* Variante « contour » : le texte se remplit au survol / à l'apparition */
   .titre-contour {
-    -webkit-text-stroke: 1.5px var(--f2f-yellow);
+    -webkit-text-stroke: 1.2px var(--f2f-yellow);
     color: transparent;
     transition: color 420ms ease, -webkit-text-stroke-color 420ms ease;
   }

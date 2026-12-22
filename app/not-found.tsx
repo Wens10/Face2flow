@@ -12,14 +12,6 @@ export default function PageIntrouvable() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-scan-lines opacity-30"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(60% 55% at 50% 40%, rgba(228,181,49,0.16), transparent 70%)',
-        }}
-      />
 
       <div className="conteneur-f2f relative text-center">
         <p className="surtitre text-xs">Erreur 404</p>

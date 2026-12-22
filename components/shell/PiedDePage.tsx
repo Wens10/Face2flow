@@ -11,7 +11,7 @@ export default function PiedDePage() {
 
       {/* Grande signature typographique */}
       <div className="relative overflow-hidden border-b border-f2f-yellow/15">
-        <p className="titre-massif whitespace-nowrap px-4 py-6 text-center text-[8.5vw] leading-none text-f2f-white/[0.045]">
+        <p className="titre-massif whitespace-nowrap px-4 py-6 text-center text-[7.5vw] leading-[0.98] text-f2f-white/[0.045]">
           FACE2FLOW
         </p>
       </div>

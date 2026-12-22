@@ -19,21 +19,13 @@ export default function ModeleActu({
   return (
     <article>
       <header className="relative bg-f2f-black pb-12 pt-32 sm:pt-40">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(60% 50% at 15% 0%, rgba(228,181,49,0.14), transparent 70%)',
-          }}
-        />
 
         <div className="conteneur-f2f relative mx-auto max-w-4xl">
           <span className="mb-5 inline-block bg-f2f-yellow px-4 py-1.5 font-condensed text-xs uppercase tracking-[0.25em] text-f2f-black">
             {article.categorie}
           </span>
 
-          <h1 className="titre-massif text-[7.5vw] leading-[0.86] sm:text-[2.25rem] lg:text-[3rem]">
+          <h1 className="titre-massif text-[6.5vw] leading-[0.96] sm:text-[1.95rem] lg:text-[2.5rem]">
             {article.titre}
           </h1>
 

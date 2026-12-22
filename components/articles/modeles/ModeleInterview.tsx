@@ -49,7 +49,7 @@ export default function ModeleInterview({
             Interview — {article.categorie}
           </span>
 
-          <h1 className="titre-massif max-w-5xl text-[7.5vw] leading-[0.86] sm:text-[3rem] lg:text-[3.75rem]">
+          <h1 className="titre-massif max-w-5xl text-[6.5vw] leading-[0.96] sm:text-[2.5rem] lg:text-[3.1rem]">
             {article.titre}
           </h1>
 

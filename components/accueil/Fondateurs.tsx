@@ -192,7 +192,7 @@ export default function Fondateurs({
       >
         <div className="conteneur-f2f relative">
           <p className="surtitre mb-4 text-[10px]">Trois co-fondateurs</p>
-          <h2 className="titre-massif text-[10.5vw] leading-[0.84]">
+          <h2 className="titre-massif text-[9vw] leading-[0.95]">
             <TexteRevele texte="Les fondateurs" decalage={22} />
           </h2>
           <p className="mt-5 max-w-sm font-condensed text-base uppercase leading-snug tracking-wide text-f2f-yellow">
@@ -229,7 +229,7 @@ export default function Fondateurs({
       >
         <div className="conteneur-f2f">
           <p className="surtitre mb-4 text-xs">Trois co-fondateurs</p>
-          <h2 className="titre-massif text-[3rem] lg:text-[3.75rem]">Les fondateurs</h2>
+          <h2 className="titre-massif text-[2.5rem] lg:text-[3.1rem]">Les fondateurs</h2>
           <p className="mt-5 max-w-lg font-condensed text-base uppercase tracking-wide text-f2f-yellow">
             {INTRO_FONDATEURS}
           </p>
@@ -353,7 +353,7 @@ export default function Fondateurs({
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/55" />
           <div className="conteneur-f2f relative pb-20">
             <p className="surtitre mb-4 text-xs">Trois co-fondateurs</p>
-            <h2 className="titre-massif text-[7.5vw] leading-[0.84] lg:text-[4.2rem]">
+            <h2 className="titre-massif text-[6.5vw] leading-[0.95] lg:text-[3.4rem]">
               Les fondateurs
             </h2>
             <p className="mt-6 max-w-xl font-condensed text-lg uppercase leading-snug tracking-wide text-f2f-yellow">
@@ -368,7 +368,7 @@ export default function Fondateurs({
           className="pointer-events-none absolute inset-x-0 top-[6.5rem] z-20 opacity-0"
         >
           <div className="conteneur-f2f flex items-baseline justify-between gap-6">
-            <h2 className="titre-massif text-[1.625rem] lg:text-[1.875rem]">
+            <h2 className="titre-massif text-[1.45rem] lg:text-[1.65rem]">
               Les fondateurs
             </h2>
             <p className="hidden max-w-sm text-right font-condensed text-sm uppercase tracking-[0.18em] text-f2f-yellow lg:block">
