@@ -7,26 +7,27 @@ points qui demandent une réponse ou une action de ta part (Wens).
 
 ## 1. Points qui demandent une action de ta part
 
-### 1.1 Supabase — à créer, puis me donner les clés
-Le brief dit que tu crées toi-même le projet. Tout est prêt de mon côté :
+### 1.1 Supabase — ✅ fait, mais à reporter sur Vercel
+Le projet Supabase est créé, le schéma est exécuté, les données de départ sont
+en base (3 co-fondateurs, 2 talents, 4 articles dont Yooma en brouillon,
+11 moments) et le site local lit dedans. Vérifié : le brouillon Yooma n'est
+**pas** lisible sans être connecté, donc les règles RLS fonctionnent.
 
-- `supabase/schema.sql` : les tables (`articles`, `talents`, `moments`, `team`),
-  les policies RLS, les deux buckets de stockage et **toutes les données de
-  départ** (3 co-fondateurs, 2 talents, 4 articles, 11 moments).
-- `.env.example` : les variables à remplir.
+Les clés sont dans `.env.local`, qui n'est pas versionné.
 
-**Ce que tu dois faire** : créer le projet sur supabase.com, coller le contenu
-de `supabase/schema.sql` dans le SQL Editor, désactiver « Allow new users to
-sign up » (Authentication → Providers → Email), créer ton unique compte admin,
-puis me donner `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+**Ce qui reste à faire quand on déploiera** : recopier les deux variables dans
+Vercel → Project Settings → Environment Variables, pour les environnements
+**Production ET Preview** :
 
-> **Important** : ne me donne jamais la clé `service_role`. Le site ne s'en sert
-> nulle part et elle donne un accès total à la base.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-**En attendant, le site marche quand même** : s'il n'y a pas de clés, il lit le
-contenu depuis `content/donnees-site.ts` (les mêmes textes et les mêmes photos).
-Tu peux donc valider la preview Vercel tout de suite. Seul `/admin` affiche un
-écran d'installation tant que Supabase n'est pas branché.
+> **Important** : la clé `service_role` n'est utilisée nulle part et ne doit
+> être copiée nulle part. Elle donne un accès total à la base en ignorant
+> toutes les règles de sécurité.
+
+**Le site marche même sans ces clés** : il retombe alors sur le contenu local
+de `content/donnees-site.ts`. Seul `/admin` exige Supabase.
 
 ### 1.2 Un fichier photo est corrompu
 `photos/DSC08740 (2)/DSC08740 (2).jpg` n'est pas une photo : c'est une
@@ -45,8 +46,12 @@ légale t'exposait inutilement.
 
 ### 1.4 Musique de la vidéo de marque
 Dépose ton morceau dans `brand-video/public/music.mp3` et ajuste le `BPM` dans
-`brand-video/src/config.ts` (voir le README). Sans fichier, la vidéo s'exporte
-sans son, ce qui est normal.
+`brand-video/src/config.ts` (voir `brand-video/README.md`). Sans fichier, la
+vidéo s'exporte sans son : c'est le cas des quatre fichiers livrés aujourd'hui.
+
+Je ne peux pas te fournir la musique moi-même : tout morceau que j'irais
+chercher serait sous droits et te ferait sauter sur YouTube et TikTok. Le
+montage est donc construit pour accueillir le tien, pas pour s'en passer.
 
 ---
 
@@ -101,7 +106,40 @@ accentuées encodées, `/nos_vid%C3%A9o`, `/l%C3%A9gales`).
 - Le **carrousel Moments** utilisait WebGL même sur téléphone ; il passe en
   version 2D sous 1024 px, comme prévu au brief.
 
-## 6. Ce que je n'ai pas pu vérifier
+## 6. Ce qui s'écarte du brief, à ta demande
+
+Ces points du brief ont été volontairement abandonnés après tes retours. Ils
+sont listés ici pour qu'on sache plus tard que ce n'est pas un oubli.
+
+| Prévu au brief | Ce qui a été fait | Ta demande |
+| --- | --- | --- |
+| Carrousel Moments en 3D (anneau R3F, particules, bloom) | Bande horizontale simple : on fait défiler au doigt ou à la molette, deux flèches, clic pour agrandir | « Prends-moi un carrousel plus simple. J'aime pas trop en vrai. » |
+| Curseur personnalisé jaune magnétique | Curseur du système | « Laisse le curseur normal […] sur le navigateur, le curseur il n'apparaissait pas. » |
+| Bandeaux défilants « FACE2FLOW • EXPRIME-TOI SANS FILTRE • » | Supprimés | « Retire l'effet qui fait qu'il y ait du texte qui glisse de la gauche vers la droite. » |
+| Particules jaunes autour du hero et du carrousel | Supprimées | « Retire-moi ce truc d'étoile jaune. » |
+| Jaune `#FFC501` partout | Jaune adouci `#e4b531` pour les aplats et les lueurs ; `#FFC501` conservé dans la vidéo et le logo | « Un jaune moins fort, c'est trop fort. » |
+| Halos jaunes en fond de section | Fond noir uniforme partout, sauf derrière la tour 3D du hero | « Retire-moi ça, comme ça tout est noir. Sauf celui du là où il y a la tour. » |
+
+Les fichiers devenus inutilisés (`components/shell/Marquee.tsx`,
+`components/shell/CurseurMagnetique.tsx`, `components/trois-d/CarrouselMoments.tsx`)
+sont **conservés** : le brief me demande de te demander avant toute
+suppression. Dis-moi si je les retire.
+
+## 7. La vidéo de marque
+
+- Montée sur un tempo : chaque coupe, chaque mot et chaque flash tombe sur un
+  temps. Un seul chiffre à changer (`BPM`) pour la recaler sur ton morceau.
+- **Le montage ne montre que vous trois** — Mike, Wens et Walace, seuls, à deux
+  ou ensemble. Aucun invité, aucun talent. Chacun revient le même nombre de
+  fois et la photo de groupe ouvre le montage.
+- Le logo de l'ouverture et de la fin n'est pas une image animée : c'est le
+  vrai logo F2F échantillonné en 8 000 points qui convergent chacun à leur
+  rythme (`scripts/points-logo.mjs`).
+- Le cadrage de chaque photo est calculé à partir de ses proportions, relevées
+  dans `PROPORTIONS` : sans cela, une photo verticale dans un cadre 16/9 se
+  fait rogner au centre et les visages sortent du cadre.
+
+## 8. Ce que je n'ai pas pu vérifier
 
 - Pas de test sur un **vrai téléphone** ni sur **Safari / iOS** : les
   vérifications ont été faites en Chromium headless sur GPU réel (AMD Radeon

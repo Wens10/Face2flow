@@ -1,7 +1,7 @@
 {
   "name": "brand-video",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Vidéo de marque Face2Flow — montage calé sur le tempo",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,9 +10,14 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
+    "@remotion/media-utils": "^4.0.551",
+    "@remotion/three": "^4.0.551",
+    "@types/three": "^0.188.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.551"
+    "remotion": "4.0.551",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.551",
@@ -20,13 +25,20 @@
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
+    "sharp": "^0.35.6",
     "typescript": "5.9.3"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "points": "node scripts/points-logo.mjs",
+    "proportions": "node scripts/proportions.mjs",
+    "rendu:vertical": "remotion render F2F-Vertical out/f2f-vertical.mp4",
+    "rendu:horizontal": "remotion render F2F-Horizontal out/f2f-horizontal.mp4",
+    "rendu:intro": "remotion render F2F-Vertical-Intro out/f2f-vertical-sans-fin.mp4 && remotion render F2F-Horizontal-Intro out/f2f-horizontal-sans-fin.mp4",
+    "rendu": "npm run rendu:vertical && npm run rendu:horizontal && npm run rendu:intro"
   },
   "allowScripts": {
     "esbuild": false

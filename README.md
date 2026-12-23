@@ -66,6 +66,11 @@ référencement est conservé.
 
 ## 3. Supabase (articles, moments, équipe, admin)
 
+> ✅ **Déjà fait.** Le projet existe, le schéma est exécuté, les données de
+> départ sont en base et `.env.local` contient les clés. Cette section reste
+> ici pour mémoire, et pour le jour où il faudrait refaire le projet.
+> **Il reste à recopier les deux clés dans Vercel** (voir « Brancher les clés »).
+
 ### Créer le projet — à faire une fois
 
 1. Créer un projet sur [supabase.com](https://supabase.com) (offre gratuite).
@@ -137,35 +142,45 @@ déployé avec le site.
 ```bash
 cd brand-video
 npm install
-npm run dev        # ouvre Remotion Studio pour prévisualiser
-npm run render     # exporte les deux formats dans out/
+npm run dev        # ouvre l'aperçu dans le navigateur
+npm run rendu      # exporte les 4 fichiers dans out/
 ```
 
-Deux formats, 30 images/seconde, environ 30 secondes :
+Quatre fichiers, 30 images/seconde :
 
-- `out/f2f-vertical.mp4` — 1080 × 1920, pour TikTok, Reels et Shorts
-- `out/f2f-horizontal.mp4` — 1920 × 1080, pour YouTube et le site
-- `out/f2f-horizontal-sans-texte.mp4` — la même sans le texte de fin, pour
-  servir d'intro ou de fond de section
+| Fichier | Format | Durée | Pour quoi |
+| --- | --- | --- | --- |
+| `out/f2f-vertical.mp4` | 1080 × 1920 | 30 s | TikTok, Reels, Shorts |
+| `out/f2f-horizontal.mp4` | 1920 × 1080 | 30 s | YouTube, le site |
+| `out/f2f-vertical-sans-fin.mp4` | 1080 × 1920 | 26 s | Intro réutilisable |
+| `out/f2f-horizontal-sans-fin.mp4` | 1920 × 1080 | 26 s | Intro réutilisable |
+
+Le montage ne montre **que les trois co-fondateurs**. Le logo de l'ouverture
+et de la fin est le vrai logo F2F, échantillonné en 8 000 particules.
 
 ### Ajouter la musique
 
 Dépose ton morceau ici : `brand-video/public/music.mp3`.
-S'il est là, il est mixé automatiquement ; sinon la vidéo s'exporte sans son.
+S'il est là, il est mixé automatiquement ; sinon la vidéo s'exporte sans son —
+c'est le cas des fichiers livrés aujourd'hui.
 
 ### Changer le BPM
 
-Tout le montage tombe sur le rythme. Un seul réglage à changer, dans
-`brand-video/src/config.ts` :
+Tout le montage tombe sur le rythme : chaque coupe, chaque mot, chaque flash.
+Un seul réglage à changer, dans `brand-video/src/config.ts` :
 
 ```ts
 export const BPM = 120;   // ← mets ici le tempo de ton morceau
 ```
 
-Tous les cuts, apparitions de texte et flashs se recalent seuls. Si tu ne
-connais pas le tempo de ton morceau, tape son titre suivi de « BPM » dans un
-moteur de recherche, ou compte les temps pendant 15 secondes et multiplie
-par 4.
+Tout se recale seul, puis relance `npm run rendu`. Si tu ne connais pas le
+tempo de ton morceau, tape le rythme sur
+[all8.com/tools/bpm](https://www.all8.com/tools/bpm.htm) en l'écoutant.
+
+⚠️ Changer le BPM change la durée : 30 s à 120 BPM, 40 s à 90 BPM, 25,7 s à
+140 BPM. C'est voulu — le montage suit la musique.
+
+Le détail complet est dans [`brand-video/README.md`](brand-video/README.md).
 
 ---
 
@@ -186,6 +201,7 @@ Ne rien mettre en production sans avoir regardé la preview.
 - [ ] `/admin` se connecte et publie un article de test
 - [ ] une ancienne adresse redirige bien (`/a_propos`, `/Talents`)
 - [ ] la section Fondateurs et le carrousel Moments tournent sur téléphone
+- [ ] les deux variables Supabase sont bien dans Vercel, en Production ET en Preview
 
 ---
 
@@ -199,7 +215,7 @@ components/
   accueil/           les sections de la page d'accueil
   articles/          la liste, le rendu et les 4 modèles
   trois-d/           les scènes React Three Fiber
-  shell/             en-tête, pied de page, curseur, transitions, loader
+  shell/             en-tête, pied de page, transitions, loader
   ui/                les petits composants réutilisables
 content/             le contenu de départ (sert de repli sans Supabase)
 lib/                 types, utilitaires, hooks, accès aux données, Supabase
@@ -226,13 +242,19 @@ et tout le mouvement se coupe si le visiteur a activé *réduire les animations*
 | Noir profond | `#000000` | fond général |
 | Noir encre | `#0a0a0a` | sections |
 | Noir charbon | `#111111` | cartes |
-| **Jaune F2F** | **`#FFC501`** | accents, titres, néons |
-| Or | `#FFD700` | dégradés |
+| **Jaune F2F** | **`#e4b531`** | accents, titres, néons |
+| Or | `#efc656` | dégradés |
+| Ambre | `#c99c22` | survols |
 | Blanc | `#ffffff` | texte principal |
 | Gris | `#aaaaaa` / `#cccccc` | texte secondaire |
 
 Elles sont définies une seule fois, dans `app/globals.css` (variables
 `--f2f-*`) et dans `tailwind.config.ts`.
+
+> Le jaune d'origine était `#FFC501`. Il a été adouci en `#e4b531` sur le site
+> à ta demande (« un jaune moins fort, ça fait trop jaune »). Le `#FFC501`
+> d'origine reste utilisé dans la vidéo de marque et dans le logo, où il est à
+> sa place sur fond noir plein écran.
 
 ---
 
