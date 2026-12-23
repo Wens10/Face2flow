@@ -139,6 +139,22 @@ suppression. Dis-moi si je les retire.
   dans `PROPORTIONS` : sans cela, une photo verticale dans un cadre 16/9 se
   fait rogner au centre et les visages sortent du cadre.
 
+### Ce que je n'ai pas fait : la vidéo en fond de section
+
+Le brief prévoyait de poser la version horizontale, muette et en boucle, en
+fond d'une section du site « si ça reste performant ». **Je ne l'ai pas fait**,
+pour deux raisons :
+
+1. Le fichier pèse **33 Mo**. Même ré-encodé pour le web, un fond vidéo coûte
+   plusieurs mégaoctets à charger : incompatible avec l'objectif Lighthouse
+   mobile ≥ 85, pour un public qui arrive de TikTok en 4G.
+2. Le hero a déjà une scène 3D animée. Une vidéo en fond ferait doublon et
+   diluerait l'effet des deux.
+
+Si tu y tiens, c'est faisable proprement : version 720p très compressée
+(~2 Mo), chargée uniquement sur grand écran, et jamais si le visiteur a activé
+« réduire les animations ». Dis-le-moi et je l'ajoute.
+
 ## 8. Ce que je n'ai pas pu vérifier
 
 - Pas de test sur un **vrai téléphone** ni sur **Safari / iOS** : les
