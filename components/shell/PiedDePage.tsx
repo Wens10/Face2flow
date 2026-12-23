@@ -7,10 +7,9 @@ const ANNEE = new Date().getFullYear();
 export default function PiedDePage() {
   return (
     <footer className="relative bg-f2f-black">
-      <div className="pointer-events-none absolute inset-0 bg-concrete opacity-70" />
 
       {/* Grande signature typographique */}
-      <div className="relative overflow-hidden border-b border-f2f-yellow/15">
+      <div className="relative overflow-hidden">
         <p className="titre-massif whitespace-nowrap px-4 py-6 text-center text-[7.5vw] leading-[0.98] text-f2f-white/[0.045]">
           FACE2FLOW
         </p>

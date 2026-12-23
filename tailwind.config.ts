@@ -39,17 +39,19 @@ const config: Config = {
         brutal: '-0.03em',
       },
       boxShadow: {
-        neon: '0 0 0 1px rgba(255,197,1,0.5), 0 0 24px rgba(255,197,1,0.28)',
-        'neon-soft': '0 0 18px rgba(255,197,1,0.18)',
+        neon: '0 0 0 1px rgba(228,181,49,0.5), 0 0 24px rgba(228,181,49,0.28)',
+        'neon-soft': '0 0 18px rgba(228,181,49,0.16)',
         card: '0 24px 60px rgba(0,0,0,0.65)',
       },
       backgroundImage: {
         'scan-lines':
           'repeating-linear-gradient(to bottom, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 1px, transparent 1px, transparent 3px)',
         'yellow-sweep':
-          'linear-gradient(110deg, transparent 20%, rgba(255,197,1,0.55) 48%, rgba(255,255,255,0.75) 52%, transparent 80%)',
+          'linear-gradient(110deg, transparent 20%, rgba(228,181,49,0.45) 48%, rgba(255,255,255,0.75) 52%, transparent 80%)',
+        // Texture de surface neutre : aucune teinte, pour que le noir du
+        // site reste parfaitement uniforme d'une section a l'autre.
         'concrete':
-          'radial-gradient(circle at 20% 10%, rgba(255,197,1,0.08), transparent 45%), radial-gradient(circle at 85% 80%, rgba(255,197,1,0.05), transparent 40%)',
+          'radial-gradient(circle at 20% 10%, rgba(255,255,255,0.035), transparent 45%), radial-gradient(circle at 85% 80%, rgba(255,255,255,0.02), transparent 40%)',
       },
       keyframes: {
         marquee: {
@@ -59,11 +61,11 @@ const config: Config = {
         'pulse-neon': {
           '0%, 100%': {
             boxShadow:
-              '0 0 0 1px rgba(255,197,1,0.45), 0 0 14px rgba(255,197,1,0.18)',
+              '0 0 0 1px rgba(228,181,49,0.4), 0 0 14px rgba(228,181,49,0.16)',
           },
           '50%': {
             boxShadow:
-              '0 0 0 1px rgba(255,197,1,0.9), 0 0 32px rgba(255,197,1,0.42)',
+              '0 0 0 1px rgba(228,181,49,0.8), 0 0 32px rgba(228,181,49,0.35)',
           },
         },
         'glitch-x': {
@@ -118,13 +120,13 @@ const config: Config = {
             '--tw-prose-bold': '#ffffff',
             '--tw-prose-counters': '#FFC501',
             '--tw-prose-bullets': '#FFC501',
-            '--tw-prose-hr': 'rgba(255,197,1,0.2)',
+            '--tw-prose-hr': 'rgba(228,181,49,0.2)',
             '--tw-prose-quotes': '#ffffff',
             '--tw-prose-quote-borders': '#FFC501',
             '--tw-prose-captions': '#aaaaaa',
             '--tw-prose-code': '#FFC501',
             '--tw-prose-pre-bg': '#0a0a0a',
-            '--tw-prose-th-borders': 'rgba(255,197,1,0.3)',
+            '--tw-prose-th-borders': 'rgba(228,181,49,0.3)',
             '--tw-prose-td-borders': 'rgba(255,255,255,0.1)',
           },
         },

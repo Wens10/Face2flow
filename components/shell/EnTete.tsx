@@ -68,7 +68,7 @@ export default function EnTete() {
         className={cn(
           'fixed inset-x-0 top-0 z-[80] transition-all duration-500',
           compact
-            ? 'border-b border-f2f-yellow/20 bg-f2f-black/85 backdrop-blur-md'
+            ? 'bg-f2f-black/85 backdrop-blur-md'
             : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent',
         )}
       >
@@ -196,7 +196,7 @@ export default function EnTete() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
-                className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-f2f-yellow/20 pt-6"
+                className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-f2f-white/10 pt-6"
               >
                 {ANCRES.map((ancre) => (
                   <Link
