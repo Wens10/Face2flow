@@ -93,10 +93,13 @@ export default function CurseurMagnetique() {
 
   if (mouvementReduit) return null;
 
+  // Note : dans une variante arbitraire, les espaces s'écrivent avec des
+  // tirets bas. Sans eux, Tailwind produit `@media(hover:hover)and(pointer:fine)`,
+  // que les analyseurs CSS stricts refusent — et la règle casse tout le fichier.
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[70] hidden [@media(hover:hover)and(pointer:fine)]:block"
+      className="pointer-events-none fixed inset-0 z-[70] hidden [@media(hover:hover)_and_(pointer:fine)]:block"
     >
       <div
         ref={anneau}

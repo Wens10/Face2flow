@@ -1,10 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+/*
+ * Import relatif volontaire, et non l'alias `@/lib/supabase/config`.
+ *
+ * Le middleware est compilé à part, pour l'Edge Runtime. Selon le bundler
+ * utilisé, l'alias `@/` n'y est pas toujours résolu : l'import reste alors
+ * littéral dans le fichier produit et le déploiement est refusé avec
+ * « The Edge Function "middleware" is referencing unsupported modules ».
+ * Un chemin relatif ne dépend d'aucune configuration et ne peut pas échouer.
+ */
 import {
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
   supabaseConfigure,
-} from '@/lib/supabase/config';
+} from './lib/supabase/config';
 
 /**
  * Anciennes URLs qui ne diffèrent de la nouvelle que par la casse.
